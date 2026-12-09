@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Radar Local: todos los próximos partidos entregados por las fuentes, sin ventana de 7 días.
+"""Radar Local: favoritos locales de los próximos siete días (hoy + seis).
 
-Actualiza datos sin publicar secretos; ante caída de proveedor no fabrica partidos.
+Conserva todos los resultados recibidos para actualizar el historial acumulado.
 """
 from __future__ import annotations
 import json
@@ -27,7 +27,7 @@ def update(now=None, client=None):
     now = now or datetime.now(timezone.utc)
     tz = ZoneInfo(os.getenv('APP_TIMEZONE','America/Tijuana'))
     start = now.astimezone(tz).date()
-    stop = start  # Se ampliará hasta la fecha más lejana recibida de las fuentes.
+    stop = start + timedelta(days=6)  # Ventana inclusiva de siete fechas locales.
     http = client or HttpClient()
     data = {'version':2,'estado':'sin_datos','actualizado':now.isoformat(),
             'zona_horaria':str(tz),'inicio':start.isoformat(),'fin':stop.isoformat(),
@@ -80,10 +80,8 @@ def update(now=None, client=None):
             if not kickoff or kickoff < now or fixture['fixture']['status']['short'] != 'NS':
                 continue
             local_day = kickoff.astimezone(tz).date()
-            if local_day < start:
+            if not start <= local_day <= stop:
                 continue
-            if local_day > stop:
-                stop = local_day
             all_scheduled += 1
             pred, why=analyze_fixture(fixture,matches,h2h=matches+h2h_archive.get(group,[]))
             if pred:
@@ -126,7 +124,7 @@ def update(now=None, client=None):
                        'investigaciones_web':research_count if key else 0,
                        'respuestas_cache_antigua':getattr(http,'stale_reads',0),
                        'exclusiones':dict(reason_counts),
-                       'nota':'Todos los partidos futuros recuperados por las API, sin límite de días. Solo locales favoritos estadísticos; sin partidos previos, no hay estimación. La cobertura de proveedores es parcial.'}
+                       'nota':'Próximos siete días locales, hoy y seis días más. Solo locales favoritos estadísticos; sin partidos previos, no hay estimación. La cobertura de proveedores es parcial.'}
     if getattr(http,'stale_reads',0):
         data['mensaje']='Algunos datos provienen de caché anterior por fallo de conexión; comprueba el calendario.'
         for p in candidates:
@@ -134,7 +132,7 @@ def update(now=None, client=None):
             p['verificacion_contextual']='datos_desactualizados'
     if sources:
         data['estado']='ok' if candidates else 'sin_candidatos'
-        data.setdefault('mensaje','Calendario completo recibido y procesado. Solo locales con mayor probabilidad individual; sin datos, no se inventan.')
+        data.setdefault('mensaje','Próximos 7 días procesados. Solo locales con mayor probabilidad individual; sin datos, no se inventan.')
     else:
         data['estado']='sin_datos'
         data['mensaje']='No hay datos deportivos accesibles. Conecta football-data.org o comprueba OpenLigaDB.'
@@ -144,7 +142,7 @@ def update(now=None, client=None):
                 saved=json.loads(STALE.read_text(encoding='utf-8'))
                 saved_at=datetime.fromisoformat(saved['actualizado'])
                 if 0 <= (now-saved_at).total_seconds() < 36*3600:
-                    retained=[p for p in saved.get('partidos',[]) if datetime.fromisoformat(p['fecha']) > now]
+                    retained=[p for p in saved.get('partidos',[]) if (lambda dt: dt > now and start <= dt.astimezone(tz).date() <= stop)(datetime.fromisoformat(p['fecha'].replace('Z','+00:00')))]
                     if retained:
                         data['partidos']=retained
                         data['estado']='degradado'
