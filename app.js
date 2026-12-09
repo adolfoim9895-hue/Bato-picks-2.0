@@ -79,6 +79,10 @@ function render() {
 function matchMarkup(m) {
  const ps=m.probabilidades||{local:0,empate:0,visita:0};
  const high=m.confianza==='alta';
+ const odd=m.cuotas||{};
+ const hasOdds=[odd.local,odd.empate,odd.visita].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>1);
+ const oddStr=(v)=>Number(v).toFixed(2);
+ const oddHtml=hasOdds ? `<section class="odds-section" aria-label="Cuotas prepartido 1X2"><div class="odds-heading">Cuotas prepartido (1X2) · ${esc(odd.casa||'Fuente no especificada')}</div><div class="odds-columns"><span>Local <b>${esc(oddStr(odd.local))}</b></span><span>Empate <b>${esc(oddStr(odd.empate))}</b></span><span>Visita <b>${esc(oddStr(odd.visita))}</b></span></div><small>Football-Data.co.uk · consulta ${esc(odd.capturada?new Date(odd.capturada).toLocaleString('es-MX',{timeZone:TZ}):'no indicada')} (Tijuana). No es necesariamente cuota de cierre.</small></section>` : `<div class="odds-missing">Cuotas prepartido: No disponibles para este encuentro.</div>`;
  const isFav=state.favorites.has(String(m.id));
  const lg=imageSrc(m.liga_logo)?`<img class="league-logo" src="${esc(m.liga_logo)}" alt="">`:'';
  const hrec=(m.form?.local||[]).slice(0,5);
@@ -100,6 +104,7 @@ function matchMarkup(m) {
   <div class="teams"><div class="team-info">${teamLogo(m.local,m.local_logo)}<div><div class="team-role">Local</div><div class="team-name">${esc(m.local)}</div></div></div><div class="teams-vs">VS</div><div class="team-info team-away"><div><div class="team-role">Visita</div><div class="team-name">${esc(m.visita)}</div></div>${teamLogo(m.visita,m.visita_logo)}</div></div>
   <div class="prob-bars" role="img" aria-label="Local ${ps.local}%, empate ${ps.empate}%, visita ${ps.visita}%"><div class="prob-bar-home" style="width:${Number(ps.local)}%"></div><div class="prob-bar-draw" style="width:${Number(ps.empate)}%"></div><div class="prob-bar-away" style="width:${Number(ps.visita)}%"></div></div>
   <div class="probs"><span>Local ${ps.local}%</span><span>Empate ${ps.empate}%</span><span>Visita ${ps.visita}%</span></div>
+  ${oddHtml}
   <div class="game-bottom"><div><div class="pickline">Gana ${esc(m.local)} · <strong>${ps.local}%</strong></div><div class="score">Marcador más probable: <b>${esc(m.marcador)}</b> · Goles estimados: ${esc(m.goles_esperados?.local??'?')}–${esc(m.goles_esperados?.visita??'?')}</div></div><div class="confidence ${high?'alta':'media'}">${high?'✦ ESTADÍSTICA ALTA':'◈ ESTADÍSTICA MEDIA'}</div></div>
   <p class="context-notice">🔴 ADVERTENCIA · Bajas, alineaciones y rotaciones ${esc(m.verificacion_contextual === 'datos_desactualizados' ? 'con datos posiblemente desactualizados' : m.verificacion_contextual === 'riesgos_reportados' ? 'con posibles riesgos reportados' : 'no verificadas')}. La etiqueta indica solo confianza estadística.</p>
   <details class="details"><summary>Ver análisis · Forma, rivales, H2H y advertencias</summary><div class="details-body">
@@ -118,7 +123,7 @@ function matchMarkup(m) {
   <p>Valor de plantilla según Transfermarkt: <b>NO VERIFICADO</b> (no se extrae información sin licencia o datos fiables).</p>
   <h3>🔴 ADVERTENCIA · Riesgos y limitaciones</h3>${warnings}
   <h3>Fuentes de datos y fecha de consulta</h3><ul class="source-list">${sourceHtml}</ul>
-  <p style="font-size:10px;color:#6f849a;margin-top:11px">Modelo estadístico sin cuotas. Las etiquetas no garantizan resultados; comprueba alineaciones, bajas y noticias actuales.</p>
+  <p style="font-size:10px;color:#6f849a;margin-top:11px">Modelo estadístico independiente de cuotas. Las cotizaciones 1X2 solo son informativas. Las etiquetas no garantizan resultados; comprueba alineaciones, bajas y noticias actuales.</p>
   </div></details>
  </article>`;
 }
@@ -150,7 +155,9 @@ async function loadHistory() {
     const t=new Date(r.fecha);
     const shortDate=Number.isFinite(t.getTime())?t.toLocaleString('es-MX',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Sin fecha';
     const label=r.estado==='ACERTADO'?'🟢 ACERTADO':r.estado==='FALLADO'?'🔴 FALLADO':'⏳ PENDIENTE';
-    return `<div class="history-item"><b>${esc(r.local)} vs ${esc(r.visita)}</b><span>${esc(r.liga)} · ${esc(shortDate)} · Local ${esc(r.probabilidades?.local??'—')}%</span><span>${label} · Final ${esc(r.resultado_final||'pendiente')} · HT ${esc(r.medio_tiempo||'ND')}</span></div>`;
+    const o=r.cuotas;
+    const oText=o&&[o.local,o.empate,o.visita].every(x=>typeof x==='number')?` · Cuotas 1/X/2: ${esc(Number(o.local).toFixed(2))} / ${esc(Number(o.empate).toFixed(2))} / ${esc(Number(o.visita).toFixed(2))} (${esc(o.casa||'fuente')})`:' · Cuotas no disponibles';
+    return `<div class="history-item"><b>${esc(r.local)} vs ${esc(r.visita)}</b><span>${esc(r.liga)} · ${esc(shortDate)} · Local ${esc(r.probabilidades?.local??'—')}%${oText}</span><span>${label} · Final ${esc(r.resultado_final||'pendiente')} · HT ${esc(r.medio_tiempo||'ND')}</span></div>`;
   }).join('')||'<p>Sin pronósticos guardados todavía. Se añadirán en la próxima actualización automática.</p>';
  }catch(ex){
   $('#historySummary').textContent='No se pudo cargar el historial';

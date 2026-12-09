@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#0b1020" />
-  <meta name="description" content="Radar Local: pronósticos estadísticos de favoritos locales por día. Sin cuotas de apuestas." />
+  <meta name="description" content="Radar Local: pronósticos estadísticos de favoritos locales por día. Cuotas prepartido 1X2 informativas." />
   <title>Radar Local / Bato Picks 2.2 · Pronósticos Fútbol</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -57,15 +57,15 @@
     <details><summary>03 / HISTORIAL DE PRONÓSTICOS · <span id="historyCount">Sin registros</span></summary>
       <p>Se guarda el porcentaje publicado antes de cada encuentro. Un empate o derrota local figura como FALLADO. Los pendientes no cuentan como error.</p>
       <div id="historySummary" class="history-summary">Leyendo historial...</div>
-      <p><a class="history-download" href="./data/historial.xlsx" download="bato-picks-historial.xlsx">⬇ Descargar historial en Excel (.xlsx)</a></p>
+      <p><a class="history-download" href="./data/historial.xlsx" download="bato-picks-historial.xlsx">⬇ Descargar historial y cuotas en Excel (.xlsx)</a></p>
       <div id="historyItems" class="history-items"></div>
       <p style="font-size:12px">Los minutos de goles y expulsiones solo se muestran cuando el proveedor los entrega; ausencia de información no significa que no hubo eventos.</p>
     </details>
   </section>
-  <footer class="footer"><div><b>RADAR LOCAL</b> <span>· Modelo estadístico propio</span></div><p>Los porcentajes son estimaciones, no garantías. No se usan cuotas del casino. La confianza estadística alta puede existir sin IA, pero NO significa que lesiones, alineaciones o rotaciones estén comprobadas. Verifica noticias y alineaciones antes del partido. Fuentes: <a href="https://www.football-data.org/" target="_blank" rel="noopener">football-data.org</a> y <a href="https://www.openligadb.de/en/terms-of-use" target="_blank" rel="noopener">OpenLigaDB (ODbL 1.0)</a>.</p><button type="button" id="aboutBtn" class="text-link">¿Cómo calcula las probabilidades? <span>↗</span></button></footer>
+  <footer class="footer"><div><b>RADAR LOCAL</b> <span>· Modelo estadístico propio</span></div><p>Los porcentajes son estimaciones, no garantías. Las cuotas prepartido 1X2 se muestran como información externa y NO se usan para calcular probabilidades. La confianza estadística alta puede existir sin IA, pero NO significa que lesiones, alineaciones o rotaciones estén comprobadas. Verifica noticias y alineaciones antes del partido. Fuentes: <a href="https://www.football-data.org/" target="_blank" rel="noopener">football-data.org</a> y <a href="https://www.openligadb.de/en/terms-of-use" target="_blank" rel="noopener">OpenLigaDB (ODbL 1.0)</a>.</p><button type="button" id="aboutBtn" class="text-link">¿Cómo calcula las probabilidades? <span>↗</span></button></footer>
 </main>
 <dialog id="aboutDialog"><div class="dialog-inner"><div class="dialog-head"><h2>¿Cómo funciona Bato Picks 2.2?</h2><button type="button" id="closeDialog" aria-label="Cerrar">✕</button></div>
-<p>El motor usa resultados anteriores al inicio, partidos en casa/fuera, fortaleza relativa de los rivales, Elo y distribución de Poisson. No emplea cuotas. Compara predicciones pasadas con resultados posteriores mediante validación walk-forward.</p>
+<p>El motor usa resultados anteriores al inicio, partidos en casa/fuera, fortaleza relativa de los rivales, Elo y distribución de Poisson. No emplea cuotas para el cálculo. Las cuotas 1X2, cuando están disponibles, proceden de Football-Data.co.uk. Compara predicciones pasadas con resultados posteriores mediante validación walk-forward.</p>
 <ul><li><b>Alta:</b> solo si hay suficientes encuentros pronosticados retrospectivamente, al menos 25 favoritos retrospectivos, frecuencia de victorias ≥70% y desviación media de calibración ≤10 puntos; no depende de la investigación web.</li><li><b>Media:</b> local favorable según modelo, pero sin todos los requisitos de alta.</li><li><b>DATOS INSUFICIENTES:</b> sin historial para una estimación responsable.</li><li><b>Noticias:</b> información opcional con URL y fecha de consulta. Sin un modelo de impacto validado, las noticias no modifican arbitrariamente el porcentaje. Los riesgos y la falta de verificación se muestran en un apartado separado, incluso en los pronósticos estadísticamente altos.</li></ul>
 <p>Las probabilidades son estimaciones y no garantizan ganancias; un acierto retrospectivo no asegura el futuro.</p></div></dialog>
 <script defer src="./app.js"></script>

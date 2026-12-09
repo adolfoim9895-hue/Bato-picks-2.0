@@ -14,3 +14,12 @@
 .history-items{max-height:460px;overflow:auto}
 .history-item{border-bottom:1px solid rgba(168,186,209,.22);padding:12px 2px;display:flex;flex-direction:column;gap:5px}
 .history-item span{font-size:12px;color:#b7c8d7}
+
+/* Cuotas observadas prepartido: no alteran los pronósticos ni los filtros. */
+.odds-section{margin:9px 15px 13px;padding:11px 12px;border:1px solid #35546a;border-radius:12px;background:rgba(33,58,80,.35)}
+.odds-heading{font-weight:700;color:#c6d7e6;font-size:12px;margin-bottom:8px}
+.odds-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.odds-columns span{display:flex;flex-direction:column;gap:4px;padding:7px 4px;background:#15283e;border-radius:7px;font-size:11px;text-align:center;color:#b3c3d3}
+.odds-columns b{font-size:17px;color:#f4faff;font-variant-numeric:tabular-nums}
+.odds-section small{display:block;margin-top:8px;font-size:10px;color:#9eb5c7;line-height:1.4}
+.odds-missing{margin:8px 15px 12px;color:#9fb4c4;font-size:11px}

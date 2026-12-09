@@ -1,4 +1,4 @@
-# Radar Local / Bato Picks 2.1 · Repositorio nuevo
+# Radar Local / Bato Picks 2.3 · Repositorio nuevo
 
 Aplicación web progresiva (PWA) para Android y GitHub Pages que busca **favoritos locales** de los próximos siete días, sin cuotas del casino y sin dependencias de API-Football.
 
@@ -148,3 +148,15 @@ Código del proyecto bajo su `LICENSE`. Los derechos de resultados y escudos per
 - Las estadísticas sólo comienzan a acumularse desde el primer despliegue de esta versión. Los pronósticos de versiones anteriores no se reconstruyen.
 - El informe se renueva con cada ejecución programada (dos veces por día) y puede ejecutarse manualmente mediante Actions. No es una actualización en tiempo real.
 - Requiere instalar `XlsxWriter` en el runner de GitHub, ya incluido en el workflow.
+
+
+## Cuotas 1X2 prepartido (v2.3)
+
+- Bato Picks consulta el archivo público de **próximos partidos** de [Football-Data.co.uk](https://www.football-data.co.uk/matches.php) cuando GitHub Actions se ejecuta, **sin nueva API Key**. El proveedor publica principalmente partidos de ligas europeas con cierta periodicidad; no cubre todos los encuentros, y puede no haber cuota en el momento de la ejecución.
+- Una coincidencia exige: misma división (`Div`), misma fecha UK, mismos equipos y los tres valores 1/X/2 positivos de una única casa (prioridad Bet365; luego media, Pinnacle, William Hill o Bwin). Si no hay coincidencia única, aparece «No disponible».
+- **El motor probabilístico no lee las cuotas.** No cambian el porcentaje, filtros, marcadores probables, ni la categoría de confianza.
+- Las cuotas se muestran en tarjetas y en el historial. Se guarda la primera terna válida capturada **antes del inicio** con la fecha UTC de consulta y proveedor. Si al publicar el pronóstico faltaban cuotas, otra ejecución puede rellenarlas solo antes del inicio. Jamás se sobreescriben después ni se atribuyen retroactivamente.
+- Son cotizaciones de una captura prepartido; **no se presentan como cuotas de cierre**. Para odds históricas completas y de cierre necesitarías otra fuente/licencia.
+- CSV fuente: `https://www.football-data.co.uk/fixtures.csv` (respaldo: `https://football-data.co.uk/matches/resources/fixtures.csv`). Su reutilización, redistribución pública o monetización requiere verificar los términos del proveedor.
+- Al bajar el Excel verás `Cuota local (1)`, `Cuota empate (X)`, `Cuota visitante (2)`, `Casa / referencia`, `Fecha consulta cuota (UTC)` y URL de la fuente.
+- Para quienes ya tienen historial de Bato Picks 2.2: **NO borren `data/historial.json`** al actualizar. El archivo incluye los pronósticos registrados y no se reemplaza por el historial vacío del ZIP.
