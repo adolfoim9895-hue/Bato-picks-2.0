@@ -135,3 +135,16 @@ Entra a `http://localhost:8000` para ver la interfaz. El proyecto **no requiere 
 ## Licencias y fuentes
 
 Código del proyecto bajo su `LICENSE`. Los derechos de resultados y escudos pertenecen a sus titulares. [OpenLigaDB](https://www.openligadb.de/en/terms-of-use) utiliza Open Database License (ODbL 1.0); su atribución está indicada en la interfaz. Respeta los términos y límites de cada proveedor. Las noticias citadas no deben interpretarse como confirmación médica o deportiva sin consultar la fuente primaria.
+
+
+## 2.2 · Historial automático y Excel
+
+- Se guarda el primer pronóstico emitido **antes del partido** en `data/historial.json`. No se cambia retrospectivamente el porcentaje ni se agrega un partido que no fue pronosticado antes del inicio.
+- El workflow registra el historial en el repositorio mediante un commit de `github-actions[bot]`. Requiere `contents: write` y, si las políticas del repositorio restringen el `GITHUB_TOKEN`, habilitar permisos de escritura para Actions.
+- Después de un marcador final verificado, ACERTADO significa que ganó el local; FALLADO significa empate o derrota. Partidos todavía pendientes, suspendidos o pospuestos **no cuentan como fallos**.
+- El reporte `data/historial.xlsx` se genera con XlsxWriter y se publica en GitHub Pages con un enlace de descarga. Incluye liga, equipos, fecha/hora Tijuana, pronóstico y porcentajes originales, descanso, resultado final, minutos de goles y expulsiones cuando estén disponibles.
+- Las tarjetas rojas / goles individuales **no están garantizados en el plan gratuito** de football-data.org. El sistema indica «No disponible» si la fuente no suministra eventos; **no inventa un 0**.
+- `OpenLigaDB` ofrece minutos de gol en las competiciones que los registran; no ofrece rojas verificables con el esquema actual.
+- Las estadísticas sólo comienzan a acumularse desde el primer despliegue de esta versión. Los pronósticos de versiones anteriores no se reconstruyen.
+- El informe se renueva con cada ejecución programada (dos veces por día) y puede ejecutarse manualmente mediante Actions. No es una actualización en tiempo real.
+- Requiere instalar `XlsxWriter` en el runner de GitHub, ya incluido en el workflow.

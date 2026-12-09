@@ -7,3 +7,10 @@
 
 /* Estado contextual independiente de la confianza estadística */
 .context-notice{font-size:12px;line-height:1.45;color:#fca5a5;background:rgba(185,28,28,.10);border:1px solid rgba(239,68,68,.30);border-radius:10px;padding:9px 12px;margin:0 0 12px}
+
+/* Historial acumulado; no modifica las tarjetas de pronósticos. */
+.history-summary{margin:12px 0;font-weight:700;color:#20d69e}
+.history-download{display:inline-block;padding:12px 16px;border-radius:10px;background:#166746;color:#fff!important;text-decoration:none;font-weight:700}
+.history-items{max-height:460px;overflow:auto}
+.history-item{border-bottom:1px solid rgba(168,186,209,.22);padding:12px 2px;display:flex;flex-direction:column;gap:5px}
+.history-item span{font-size:12px;color:#b7c8d7}

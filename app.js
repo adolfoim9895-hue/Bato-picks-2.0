@@ -132,6 +132,32 @@ $('#aboutBtn').addEventListener('click',()=>$('#aboutDialog').showModal());
 $('#closeDialog').addEventListener('click',()=>$('#aboutDialog').close());
 $('#aboutDialog').addEventListener('click',(ev)=>{if(ev.target.id==='aboutDialog')ev.target.close();});
 
+
+async function loadHistory() {
+ try {
+  const resp=await fetch('./data/historial.json?t='+Date.now(),{cache:'no-store'});
+  if(!resp.ok)throw new Error('Historial no publicado');
+  const data=await resp.json();
+  const rows=Array.isArray(data.partidos)?data.partidos:[];
+  const won=rows.filter(r=>r.estado==='ACERTADO').length;
+  const lost=rows.filter(r=>r.estado==='FALLADO').length;
+  const pending=rows.length-won-lost;
+  const settled=won+lost;
+  $('#historyCount').textContent=`${rows.length} registros`;
+  $('#historySummary').textContent=`${won} acertados · ${lost} fallados · ${pending} pendientes${settled?' · '+(100*won/settled).toFixed(1)+'% acierto':''}`;
+  const recent=[...rows].reverse().slice(0,100);
+  $('#historyItems').innerHTML=recent.map(r=>{
+    const t=new Date(r.fecha);
+    const shortDate=Number.isFinite(t.getTime())?t.toLocaleString('es-MX',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Sin fecha';
+    const label=r.estado==='ACERTADO'?'🟢 ACERTADO':r.estado==='FALLADO'?'🔴 FALLADO':'⏳ PENDIENTE';
+    return `<div class="history-item"><b>${esc(r.local)} vs ${esc(r.visita)}</b><span>${esc(r.liga)} · ${esc(shortDate)} · Local ${esc(r.probabilidades?.local??'—')}%</span><span>${label} · Final ${esc(r.resultado_final||'pendiente')} · HT ${esc(r.medio_tiempo||'ND')}</span></div>`;
+  }).join('')||'<p>Sin pronósticos guardados todavía. Se añadirán en la próxima actualización automática.</p>';
+ }catch(ex){
+  $('#historySummary').textContent='No se pudo cargar el historial';
+  $('#historyCount').textContent='Sin datos';
+ }
+}
+
 async function init() {
  try {
   const response=await fetch('./data/predictions.json?t='+Date.now(), {cache:'no-store'});
