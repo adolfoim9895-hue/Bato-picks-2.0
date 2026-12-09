@@ -1,0 +1,13 @@
+BATO PICKS 2.4.6 — PARCHE PRUEBA CACHÉ
+
+Corrige una prueba de The Odds API que fallaba cuando GitHub Actions restauraba una respuesta en caché.
+
+INSTALACIÓN DESDE SAMSUNG
+1. Descomprime este ZIP.
+2. Abre el repositorio Bato-picks-2.0 en GitHub.
+3. Reemplaza SOLO tests/test_odds_fallback.py con la versión incluida.
+4. Confirma (Commit changes).
+5. En Actions, comprueba que tanto Pruebas de Radar Local como Actualizar Bato Picks 2.4.6 y publicar terminen en verde.
+
+No borres data/historial.json, no cambies tus secretos ni reinicies la API.
+Esta corrección no modifica las consultas reales ni la lógica de probabilidades, cuotas e historial.
