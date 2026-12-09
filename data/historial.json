@@ -247,7 +247,17 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 2.72,
+        "local": 2.52,
+        "empate": 3.56,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:29+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -280,7 +290,18 @@
       "goles": null,
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "local": 2.03,
+        "visita": 3.46,
+        "empate": 3.78,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:29+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      }
     },
     {
       "id": "fd:562004",
@@ -305,7 +326,18 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "local": 1.52,
+        "visita": 5.93,
+        "empate": 4.38,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:35+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      }
     },
     {
       "id": "fd:562005",
@@ -323,7 +355,17 @@
       "confianza": "media",
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 2.91,
+        "visita": 2.59,
+        "empate": 3.16,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:35+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -375,7 +417,17 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 2.71,
+        "visita": 2.8,
+        "empate": 3.3,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:53+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -529,7 +581,17 @@
       "confianza": "media",
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 3.26,
+        "visita": 2.19,
+        "empate": 3.53,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:35+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -555,7 +617,17 @@
       "confianza": "media",
       "marcador_estimado": "2-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 7.12,
+        "local": 1.4,
+        "empate": 5.03,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:35+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -588,7 +660,18 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "local": 2.12,
+        "visita": 3.42,
+        "empate": 3.52,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:35+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      }
     },
     {
       "id": "fd:562010",
@@ -613,7 +696,18 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "visita": 4.18,
+        "local": 1.83,
+        "empate": 3.75,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:35+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      }
     },
     {
       "id": "fd:562011",
@@ -638,7 +732,18 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "visita": 6.57,
+        "local": 1.46,
+        "empate": 4.65,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-09T15:04:35+00:00",
+        "capturada": "2026-12-09T15:04:22.976130+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      }
     },
     {
       "id": "fd:564784",
@@ -30811,5 +30916,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-09T08:14:47.659861+00:00"
+  "actualizado": "2026-12-09T15:04:22.976130+00:00"
 }
