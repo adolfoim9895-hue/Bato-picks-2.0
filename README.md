@@ -1,35 +1,25 @@
-# Radar Local / Bato Picks 2.4 · Repositorio actualizado
+# Radar Local / Bato Picks 2.4.2 · Repositorio actualizado
 
-Aplicación web progresiva (PWA) para Android y GitHub Pages que busca **favoritos locales** del calendario disponible de las API; muestra cuotas 1X2 solo como referencia y sin dependencias de API-Football.
+Aplicación web progresiva (PWA) para Android y GitHub Pages que busca **favoritos locales** de los próximos siete días disponibles en las API; muestra cuotas 1X2 solo como referencia y sin dependencias de API-Football.
 
-**Importante:** la distribución incluye el programa, las pruebas y una respuesta inicial vacía. NO incluye partidos ni porcentajes ficticios. GitHub Actions descarga los datos reales después de instalarla. La cobertura mundial **no** está garantizada con proveedores gratuitos.
+**Nota:** este ZIP es una actualización desde Bato Picks 2.4 (incluye el rendimiento optimizado de 2.4.1), no un repositorio nuevo. No contiene el historial ni predicciones ficticias.
 
-## Instalación desde cero (sin editar archivos)
+## Instalación en tu repositorio actual
 
-1. En GitHub pulsa **New repository** y crea un repositorio **público**, por ejemplo `radar-local`. **No marques** las opciones para agregar README, `.gitignore` o licencia: el ZIP ya los trae. Utiliza `main` como rama principal.
-2. Descarga `Bato_Picks_2_4_completo.zip` y **descomprímelo**. La raíz descomprimida debe contener `index.html`, `app.js`, `styles.css`, `scripts/`, `tests/`, `data/` y **`.github/workflows/`**. GitHub **no** descomprime un ZIP subido como archivo.
-3. Sube **todo el contenido descomprimido** a la raíz del repositorio (sin agregar una carpeta exterior). Desde una computadora puedes arrastrar carpetas y archivos a **Add file → Upload files**, comprobando que la carpeta oculta `.github` se haya conservado. Si tu navegador no permite cargar carpetas, usa Git (alternativa más segura indicada abajo).
-4. Opcional pero recomendado: crea un token GRATUITO en <https://www.football-data.org/>. En el repositorio entra a **Settings → Secrets and variables → Actions → Secrets → New repository secret**, nombre `FOOTBALL_DATA_TOKEN`, valor tu token. **Sin este token** la app intenta utilizar OpenLigaDB y puede mostrar menos ligas, pero seguirá funcionando sin pagar OpenAI.
-5. En **Settings → Pages → Build and deployment → Source** selecciona **GitHub Actions**.
-6. En **Actions** selecciona **Actualizar Bato Picks 2.4 y publicar** → **Run workflow** → ejecuta sobre `main`. Si GitHub ejecutó una publicación antes de configurar Pages y falló, vuelve a ejecutarla.
-7. Comprueba en el registro los pasos **Ejecutar todas las pruebas**, **Consultar fuentes y modelar partidos**, **Comprobar JSON** y **Publicar GitHub Pages**. En **Settings → Pages** aparece la URL, usualmente `https://TU-USUARIO.github.io/radar-local/`.
-8. En Android abre esa URL con Chrome → menú **⋮** → **Instalar aplicación** o **Añadir a la pantalla principal**.
+1. Descomprime `Bato_Picks_2_4_2_semana_movil.zip`.
+2. En GitHub, repositorio `Bato-picks-2.0`, sube los archivos con las mismas rutas que aparecen en el ZIP: `app.js`, `index.html`, `sw.js`, `scripts/update.py`, `.github/workflows/publicar.yml`, `tests/test_all_home_favorites.py` y este `README.md`. El archivo `tests/test_calendar_render.js` es una prueba opcional para Node.js.
+3. **NO borres ni reemplaces `data/historial.json`** y no necesitas subir de nuevo la 2.2 ni la 2.3.
+4. GitHub Actions se ejecutará con los cambios. Verifica que el flujo `Actualizar Bato Picks 2.4.2 y publicar` esté verde.
+5. Abre Bato Picks en Chrome; si utilizas una instalación PWA, ciérrala y vuelve a abrirla para recibir la versión de interfaz nueva.
 
-**No es necesario editar ningún archivo** después de subirlo. Si deseas ajustar la cobertura o activar investigación de pago, usa **Settings → Secrets and variables → Actions → Variables**: las opciones del workflow se leen directamente de esas variables.
+## Qué cambia
 
-### Alternativa fiable para subir todas las carpetas con Git
-
-Desde una computadora con Git instalado, coloca los archivos y carpetas del proyecto en una carpeta local vacía y ejecuta ahí:
-
-```bash
-git init -b main
-git add .
-git commit -m "Instalar Radar Local 2.4"
-git remote add origin https://github.com/TU-USUARIO/radar-local.git
-git push -u origin main
-```
-
-Reemplaza solo el nombre de usuario y repositorio **en el comando de terminal**, no en el código. Si Git te solicita iniciar sesión, usa el método de autenticación que GitHub indique. No es necesario tener Python o Node en el teléfono: GitHub Actions ejecutará las tareas.
+- En lugar de mostrar partidos hasta final de temporada, muestra los de hoy más seis días en horario de Tijuana.
+- Avanza la ventana diariamente y la próxima ejecución de GitHub Actions incorpora la fecha nueva.
+- Solo se recomienda un partido cuando **la victoria local es el resultado más probable**; no se restaura el 60% mínimo.
+- Mantiene cuotas 1X2, historial de aciertos/fallos y archivo Excel descargable.
+- El programa puede descargar datos de temporadas completas para el cálculo histórico, pero **solo modela y publica la semana activa**, reduciendo el peso de la interfaz.
+- No se borran los pronósticos que ya quedaron guardados, incluso aquellos de fechas muy lejanas que se registraron con la versión 2.4.
 
 ## Proveedores y costos
 
@@ -162,11 +152,16 @@ Código del proyecto bajo su `LICENSE`. Los derechos de resultados y escudos per
 - Para quienes ya tienen historial de Bato Picks 2.2: **NO borren `data/historial.json`** al actualizar. El archivo incluye los pronósticos registrados y no se reemplaza por el historial vacío del ZIP.
 
 
-## Bato Picks 2.4 — Solo favoritos locales, sin otros filtros de entrada
+## Bato Picks 2.4.2 — Solo favoritos locales, sin otros filtros de entrada
 
-- Se analiza **todo partido futuro programado** que devuelvan las APIs configuradas, incluso más allá de siete días. La interfaz muestra todas las fechas con encuentros y permite navegar entre ellas.
+- Se analizan **todos los partidos programados en los próximos siete días** que devuelvan las API configuradas; se conservan los únicos favoritos locales, sin mínimo porcentual.
 - **Único filtro de selección:** la probabilidad del local calculada por el modelo es estrictamente mayor que la de empate **y** que la de victoria visitante. No hay mínimos de 60%, 40% ni cantidad de encuentros por equipo/estadio para entrar.
 - Con alguna información histórica de liga, el motor usa promedios suavizados aunque no haya partidos previos de un equipo; añade una **advertencia de muestra limitada**. Una predicción con muy poca información no debe interpretarse como confiable.
 - Cuando no hay **ningún resultado previo en la liga**, no existe base para estimar un favorito del modelo; se mantiene visible en «Partidos sin pronóstico», sin porcentajes inventados. Los partidos no favoritos también aparecen allí.
 - El resto queda igual: cuotas 1X2 cuando existan, historial automático, Excel, etiquetas alta/media por validación. No se añaden ligas no disponibles en las APIs actuales.
 - No sobreescribas `data/historial.json` si ya tiene registros; conserva la versión existente de GitHub. **No incluyas `data/historial.json` en la subida de solo cambios.**
+
+
+## Semana móvil (2.4.2)
+
+Se muestra hoy más los siguientes seis días (America/Tijuana); cada día avanza una fecha tras la próxima ejecución programada. No se aplica el mínimo del 60%: solo local más probable que empate y visita. El historial y el Excel acumulados se conservan. El navegador también limita a siete días aunque conserve datos antiguos en caché.

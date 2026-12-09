@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#0b1020" />
   <meta name="description" content="Radar Local: favoritos locales de todas las fechas recibidas por las fuentes. Cuotas prepartido 1X2 informativas." />
-  <title>Radar Local / Bato Picks 2.4 · Pronósticos Fútbol</title>
+  <title>Radar Local / Bato Picks 2.4.2 · Pronósticos Fútbol</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="stylesheet" href="./styles.css" />
@@ -21,7 +21,7 @@
 
   <section class="hero">
     <div class="hero-kicker"><span class="spark">✦</span> ÚNICAMENTE FAVORITOS LOCALES <span class="hero-no-odds">CUOTAS 1X2</span></div>
-    <h1>Consulta los favoritos locales<br /><span>de todo el calendario disponible.</span></h1>
+    <h1>Consulta los favoritos locales<br /><span>de los próximos 7 días.</span></h1>
     <p>Resultados oficiales, Poisson, evaluación histórica y búsqueda de noticias cuando esté habilitada.</p>
     <div class="overview" aria-label="Resumen de pronósticos">
       <div class="metric"><strong id="totalCount">—</strong><span>Seleccionados</span></div>
@@ -50,7 +50,7 @@
   <section id="empty" class="empty hidden"><div class="empty-icon">⚽</div><h2>Sin partidos que cumplan el filtro</h2><p id="emptyText">Prueba con otro día o con las dos categorías.</p></section>
 
   <section class="unrated"><details><summary>PARTIDOS SIN PRONÓSTICO · <span id="unratedCount">0 encuentros</span></summary>
-    <p>Aquí aparecen los partidos donde el local NO es el resultado más probable y los encuentros sin resultados previos suficientes para estimarlo. El calendario no tiene un límite de siete días.</p>
+    <p>Aquí aparecen los partidos donde el local NO es el resultado más probable y los encuentros sin resultados previos suficientes para estimarlo. Cada día se incorpora una fecha nueva y se retira la anterior; el historial de pronósticos se conserva.</p>
     <div id="unratedItems"></div></details></section>
 
   <section class="unrated" id="historySection" aria-label="Historial de pronósticos">
@@ -64,7 +64,7 @@
   </section>
   <footer class="footer"><div><b>RADAR LOCAL</b> <span>· Modelo estadístico propio</span></div><p>Los porcentajes son estimaciones, no garantías. Las cuotas prepartido 1X2 se muestran como información externa y NO se usan para calcular probabilidades. La confianza estadística alta puede existir sin IA, pero NO significa que lesiones, alineaciones o rotaciones estén comprobadas. Verifica noticias y alineaciones antes del partido. Fuentes: <a href="https://www.football-data.org/" target="_blank" rel="noopener">football-data.org</a> y <a href="https://www.openligadb.de/en/terms-of-use" target="_blank" rel="noopener">OpenLigaDB (ODbL 1.0)</a>.</p><button type="button" id="aboutBtn" class="text-link">¿Cómo calcula las probabilidades? <span>↗</span></button></footer>
 </main>
-<dialog id="aboutDialog"><div class="dialog-inner"><div class="dialog-head"><h2>¿Cómo funciona Bato Picks 2.4?</h2><button type="button" id="closeDialog" aria-label="Cerrar">✕</button></div>
+<dialog id="aboutDialog"><div class="dialog-inner"><div class="dialog-head"><h2>¿Cómo funciona Bato Picks 2.4.2?</h2><button type="button" id="closeDialog" aria-label="Cerrar">✕</button></div>
 <p>El motor usa resultados anteriores al inicio, partidos en casa/fuera, fortaleza relativa de los rivales, Elo y distribución de Poisson. No emplea cuotas para el cálculo. Las cuotas 1X2, cuando están disponibles, proceden de Football-Data.co.uk. Compara predicciones pasadas con resultados posteriores mediante validación walk-forward.</p>
 <ul><li><b>Alta:</b> solo si hay suficientes encuentros pronosticados retrospectivamente, al menos 25 favoritos retrospectivos, frecuencia de victorias ≥70% y desviación media de calibración ≤10 puntos; no depende de la investigación web.</li><li><b>Media:</b> local con mayor probabilidad individual que empate y visitante, pero sin todos los requisitos de alta. No hay porcentaje mínimo de selección.</li><li><b>DATOS INSUFICIENTES:</b> sin partidos finalizados anteriores en esa liga para calcular una estimación. Cuando hay poca muestra, se muestra una advertencia.</li><li><b>Noticias:</b> información opcional con URL y fecha de consulta. Sin un modelo de impacto validado, las noticias no modifican arbitrariamente el porcentaje. Los riesgos y la falta de verificación se muestran en un apartado separado, incluso en los pronósticos estadísticamente altos.</li></ul>
 <p>Las probabilidades son estimaciones y no garantizan ganancias; un acierto retrospectivo no asegura el futuro.</p></div></dialog>

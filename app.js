@@ -29,28 +29,27 @@ const addDays = (date, delta) => {
 const dateView = (d) => fmt.format(new Date(`${d}T18:00:00Z`));
 // Indexar una sola vez; cambiar de día o filtro deja de escanear todo el calendario.
 const buildCalendar = (data) => {
-  const byDay = new Map(), unratedByDay = new Map(), counts = new Map();
-  const found = new Set([data.inicio]);
+  // Mostrar exactamente siete fechas locales: hoy y los siguientes seis días.
+  const today=dateKey(new Date());
+  const days=Array.from({length:7},(_,i)=>addDays(today,i));
+  const permitted=new Set(days);
+  const byDay=new Map(), unratedByDay=new Map(), counts=new Map();
   for (const m of (data.partidos||[])) {
     const d=dateKey(m.fecha);
-    if (!d) continue;
-    found.add(d);
+    if (!permitted.has(d)) continue;
     if (!byDay.has(d)) byDay.set(d,[]);
     byDay.get(d).push(m);
     counts.set(d,(counts.get(d)||0)+1);
   }
   for (const m of (data.datos_insuficientes||[])) {
     const d=dateKey(m.fecha);
-    if (!d) continue;
-    found.add(d);
+    if (!permitted.has(d)) continue;
     if (!unratedByDay.has(d)) unratedByDay.set(d,[]);
     unratedByDay.get(d).push(m);
   }
-  return {
-    dates:[...found].sort(), byDay, unratedByDay, counts,
-    high:(data.partidos||[]).filter(m=>m.confianza==='alta').length,
-    medium:(data.partidos||[]).filter(m=>m.confianza==='media').length
-  };
+  return {dates:days,byDay,unratedByDay,counts,
+    high:(data.partidos||[]).filter(m=>permitted.has(dateKey(m.fecha))&&m.confianza==='alta').length,
+    medium:(data.partidos||[]).filter(m=>permitted.has(dateKey(m.fecha))&&m.confianza==='media').length};
 };
 const dates = () => state.calendar?.dates||[];
 const imageSrc = (raw) => {try { const u=new URL(raw);return u.protocol==='https:'?u.href:''; } catch { return ''; }};
@@ -58,11 +57,13 @@ const safeUrl = (raw) => {try {const u = new URL(raw);return u.protocol==='https
 const teamLogo = (name,src) => imageSrc(src) ? `<img class="team-logo" src="${esc(src)}" loading="lazy" alt="">` : `<div class="team-logo-fallback" aria-hidden="true">${esc((name||'?')[0].toUpperCase())}</div>`;
 const fixtureCount = (d) => state.calendar?.counts.get(d)||0;
 function setData(data) {
- state.data=data;
- state.calendar=buildCalendar(data);
+ // Limitar también un JSON antiguo que permanezca en caché del navegador.
+ const today=dateKey(new Date()), end=addDays(today,6);
+ const inWeek=m=>{const d=dateKey(m.fecha);return d>=today&&d<=end;};
+ state.data={...data,partidos:(data.partidos||[]).filter(inWeek),datos_insuficientes:(data.datos_insuficientes||[]).filter(inWeek)};
+ state.calendar=buildCalendar(state.data);
  state.drawnDate=null;
- const today=dateKey(new Date());
- state.date=dates().includes(today)?today:dates()[0];
+ state.date=today;
  render();
 }
 function render() {
@@ -219,7 +220,16 @@ async function init() {
   if(!data || !Array.isArray(data.partidos)|| !/^\d{4}-\d{2}-\d{2}$/.test(data.inicio||'')) throw new Error('JSON inválido');
   setData(data);
  }catch(ex){setData({estado:'error',mensaje:'Sin conexión a datos. Publica esta carpeta en GitHub Pages o ejecuta un servidor local.',inicio:dateKey(new Date()),actualizado:new Date().toISOString(),cobertura:{},partidos:[],datos_insuficientes:[],errores_proveedores:[]});}
+ loadHistory(); // El historial es independiente del calendario semanal.
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
+// Volver a calcular la semana al abrir la app después de medianoche.
+let openedDay=dateKey(new Date());
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'){
+  const today=dateKey(new Date());
+  if(today!==openedDay){openedDay=today;init();}
+ }
+});
 init();
 })();
