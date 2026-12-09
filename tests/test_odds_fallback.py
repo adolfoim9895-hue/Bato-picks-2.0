@@ -103,9 +103,14 @@ class FallbackOddsTests(unittest.TestCase):
         def fake_opener(req,timeout=0):
             cap.append(req)
             return Response()
-        rows,error=fetch('soccer_spain_la_liga','PRIVATE_987',opener=fake_opener)
+        # Usar un directorio aislado. La caché compartida de GitHub Actions
+        # puede contener datos de ejecuciones anteriores y omitir el opener.
+        with tempfile.TemporaryDirectory() as isolated_cache:
+            rows,error=fetch('soccer_spain_la_liga','PRIVATE_987',
+                             opener=fake_opener,cache_dir=isolated_cache)
         self.assertIsNone(error)
         self.assertEqual(len(rows),1)
+        self.assertEqual(len(cap),1)
         self.assertNotIn('PRIVATE_987',cap[0].full_url)
         self.assertEqual(cap[0].get_header('X-api-key'),'PRIVATE_987')
         self.assertIn('markets=h2h',cap[0].full_url)
