@@ -161,22 +161,20 @@ def percentages(*probs):
     return floored
 
 
-def analyze_fixture(fixture, season_history, h2h=None, min_home_probability=0.60):
+def analyze_fixture(fixture, season_history, h2h=None, min_home_probability=None, require_home_favorite=True):
     """Devuelve pronóstico o (None, motivo)."""
     before = date_of(fixture)
     if before is None:
         return None, "fecha_invalida"
     old = completed_before(season_history, before)
-    if len(old) < 25:
-        return None, "liga_sin_muestra"
+    if not old:
+        return None, "liga_sin_muestra"  # Sin resultados previos no se puede estimar cuál es favorito.
     home_id = fixture["teams"]["home"]["id"]
     away_id = fixture["teams"]["away"]["id"]
     ht = team_matches(old, home_id)
     at = team_matches(old, away_id)
     hh = team_matches(old, home_id, "home")
     aa = team_matches(old, away_id, "away")
-    if len(ht) < 5 or len(at) < 5 or len(hh) < 3 or len(aa) < 3:
-        return None, "equipos_sin_muestra"
 
     avg_home = sum(m["goals"]["home"] for m in old) / len(old)
     avg_away = sum(m["goals"]["away"] for m in old) / len(old)
@@ -222,14 +220,19 @@ def analyze_fixture(fixture, season_history, h2h=None, min_home_probability=0.60
     if probs is None:
         return None, "calculo_invalido"
     w, d, l, top_scores = probs
-    if w < min_home_probability or w <= l and min_home_probability > 0:
-        return None, "local_no_favorito_suficiente"
+    # Sólo entra el local si es el resultado individual más probable.
+    # Se conserva min_home_probability exclusivamente para análisis históricos
+    # y compatibilidad con llamadas antiguas, NO para limitar el listado público.
+    if (require_home_favorite and (w <= d or w <= l)) or (min_home_probability is not None and w < min_home_probability):
+        return None, "local_no_favorito"
     enough_high = len(hh) >= 5 and len(aa) >= 5 and len(old) >= 55 and len(ht) >= 8 and len(at) >= 8
     # No declarar "alta" antes de aplicar evaluación temporal fuera de muestra.
     confidence = "media"
     warnings = []
     if not enough_high:
-        warnings.append("Muestra limitada: la confianza estadística es media aunque el porcentaje sea elevado.")
+        warnings.append("ESTIMACIÓN PRELIMINAR: muestra pequeña o incompleta. Las probabilidades pueden ser muy poco fiables.")
+    if not ht or not at or not hh or not aa:
+        warnings.append("Uno o ambos equipos carecen de partidos previos en el rol relevante; se usan promedios suavizados de la liga, no estadísticas inexistentes.")
     if not h2h_results:
         warnings.append("No hay H2H verificable con los datos consultados.")
     warnings.append("Bajas, alineaciones y rotaciones NO VERIFICADAS. La confianza estadística no significa riesgo deportivo bajo; no se ajustan porcentajes sin datos validados.")
@@ -255,15 +258,16 @@ def analyze_fixture(fixture, season_history, h2h=None, min_home_probability=0.60
         "probabilidades": {"local": winning_pct, "empate": draw_pct, "visita": losing_pct},
         "prob_modelo": round(w, 4),
         "confianza": confidence,
+        "muestra_preliminar": not enough_high,
         "goles_probabilidades": {"mas_05": round(over05*100, 1), "mas_15": round(over15*100, 1), "mas_25": round(over25*100, 1), "ambos": round(btts*100, 1)},
         "marcador": f"{top_scores[0][1]}-{top_scores[0][2]}",
         "marcadores": [{"marcador": f"{h}-{a}", "porcentaje": round(p * 100, 1)} for p, h, a in top_scores[:3]],
         "goles_esperados": {"local": round(lam_h, 2), "visita": round(lam_a, 2)},
         "promedios": {
-            "local_general": {"favor": round(sum(goals_for_against(m,home_id)[0] for m in ht)/len(ht),2), "contra": round(sum(goals_for_against(m,home_id)[1] for m in ht)/len(ht),2)},
-            "visita_general": {"favor": round(sum(goals_for_against(m,away_id)[0] for m in at)/len(at),2), "contra": round(sum(goals_for_against(m,away_id)[1] for m in at)/len(at),2)},
-            "local_casa": {"favor": round(sum(hg_for)/len(hh),2), "contra": round(sum(hg_against)/len(hh),2)},
-            "visita_fuera": {"favor": round(sum(aa_for)/len(aa),2), "contra": round(sum(aa_against)/len(aa),2)}
+            "local_general": {"favor": round(sum(goals_for_against(m,home_id)[0] for m in ht)/len(ht) if ht else avg_home,2), "contra": round(sum(goals_for_against(m,home_id)[1] for m in ht)/len(ht) if ht else avg_away,2)},
+            "visita_general": {"favor": round(sum(goals_for_against(m,away_id)[0] for m in at)/len(at) if at else avg_away,2), "contra": round(sum(goals_for_against(m,away_id)[1] for m in at)/len(at) if at else avg_home,2)},
+            "local_casa": {"favor": round(sum(hg_for)/len(hh) if hh else avg_home,2), "contra": round(sum(hg_against)/len(hh) if hh else avg_away,2)},
+            "visita_fuera": {"favor": round(sum(aa_for)/len(aa) if aa else avg_away,2), "contra": round(sum(aa_against)/len(aa) if aa else avg_home,2)}
         },
         "rachas": {
             "local": {k:sum(r["resultado"]==k for r in home_recent[:5]) for k in ("G","E","P")},
@@ -271,7 +275,7 @@ def analyze_fixture(fixture, season_history, h2h=None, min_home_probability=0.60
         },
         "muestra": {"liga": len(old), "local_casa": len(hh), "visita_fuera": len(aa), "local_total": len(ht), "visita_total": len(at)},
         "forma": {"local": home_recent, "visita": away_recent},
-        "rivales": {"ppg_local": round(table[home_id]["ppg"], 2), "ppg_visita": round(table[away_id]["ppg"], 2),
+        "rivales": {"ppg_local": round(table.get(home_id,{}).get("ppg", 1.35), 2), "ppg_visita": round(table.get(away_id,{}).get("ppg", 1.35), 2),
                     "elo_local": round(elos[home_id]), "elo_visita": round(elos[away_id])},
         "h2h": list(reversed(meeting_report)),
         "fuentes": [{"nombre": fixture.get("source", "Estadísticas oficiales"), "url": fixture.get("source_url", ""), "consulta": datetime.now(timezone.utc).date().isoformat(), "tipo_fecha": "consulta"}],

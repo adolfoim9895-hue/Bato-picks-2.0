@@ -36,7 +36,7 @@ def evaluate(history, max_games=260):
     completed = completed_before(history, datetime.max.replace(tzinfo=timezone.utc)) if history else []
     assessed = []
     for match in completed[-max_games:]:
-        pred, _ = analyze_fixture(match, completed, min_home_probability=0.0)
+        pred, _ = analyze_fixture(match, completed, min_home_probability=0.0, require_home_favorite=False)
         if not pred:
             continue
         home_goals, away_goals = match['goals']['home'], match['goals']['away']

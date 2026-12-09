@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Radar Local: 7 días, proveedores redundantes y OpenAI opcional.
+"""Radar Local: todos los próximos partidos entregados por las fuentes, sin ventana de 7 días.
 
 Actualiza datos sin publicar secretos; ante caída de proveedor no fabrica partidos.
 """
@@ -27,7 +27,7 @@ def update(now=None, client=None):
     now = now or datetime.now(timezone.utc)
     tz = ZoneInfo(os.getenv('APP_TIMEZONE','America/Tijuana'))
     start = now.astimezone(tz).date()
-    stop = start+timedelta(days=6)
+    stop = start  # Se ampliará hasta la fecha más lejana recibida de las fuentes.
     http = client or HttpClient()
     data = {'version':2,'estado':'sin_datos','actualizado':now.isoformat(),
             'zona_horaria':str(tz),'inicio':start.isoformat(),'fin':stop.isoformat(),
@@ -71,18 +71,19 @@ def update(now=None, client=None):
     candidates=[]
     reason_counts=Counter()
     for group, matches in sources.items():
-        if len(matches)<20:
-            data['errores_proveedores'].append(f'{group}: temporada demasiado corta para modelar')
-            continue
         groups_with_data += 1
         # La muestra histórica externa, cuando existe, aumenta la potencia
         # del backtesting sin introducir resultados futuros en cada pronóstico.
         report=evaluate(h2h_archive.get(group, []) + matches)
         for fixture in matches:
             kickoff=date_of(fixture)
-            if not kickoff or kickoff<now or kickoff.astimezone(tz).date()<start or kickoff.astimezone(tz).date()>stop:
+            if not kickoff or kickoff < now or fixture['fixture']['status']['short'] != 'NS':
                 continue
-            if fixture['fixture']['status']['short'] != 'NS':continue
+            local_day = kickoff.astimezone(tz).date()
+            if local_day < start:
+                continue
+            if local_day > stop:
+                stop = local_day
             all_scheduled += 1
             pred, why=analyze_fixture(fixture,matches,h2h=matches+h2h_archive.get(group,[]))
             if pred:
@@ -94,8 +95,9 @@ def update(now=None, client=None):
                 data['datos_insuficientes'].append({'id':fixture['fixture']['id'],'fecha':fixture['fixture']['date'],
                     'liga':fixture['league']['name'],'local':fixture['teams']['home']['name'],
                     'visita':fixture['teams']['away']['name'],
-                    'motivo':'DATOS INSUFICIENTES' if why != 'local_no_favorito_suficiente' else 'LOCAL NO FAVORITO',
+                    'motivo':'NO FAVORITO LOCAL' if why in ('local_no_favorito', 'local_no_favorito_suficiente') else 'DATOS INSUFICIENTES',
                     'detalle':why})
+    data['fin'] = stop.isoformat()
     # 1 consulta web por candidato TOP como máximo, con presupuesto explícito.
     try: max_research=max(0,min(30,int(os.getenv('MAX_WEB_SEARCHES','0'))))
     except ValueError: max_research=0
@@ -117,14 +119,14 @@ def update(now=None, client=None):
     # El estado de bajas y rotaciones se comunica por separado.
     candidates.sort(key=lambda x:(x['fecha'],-x['prob_modelo']))
     # Añadir cuotas 1X2 observadas antes del encuentro. NO entran al motor estadístico.
-    data['cobertura']['cuotas_1x2'] = enrich_odds(candidates, now=now, loader=(lambda:([], None)) if client is not None else None)
+    odds_coverage = enrich_odds(candidates, now=now, loader=(lambda:([], None)) if client is not None else None)
     data['partidos']=candidates
     data['cobertura']={'ligas_con_datos':groups_with_data,'partidos_programados':all_scheduled,
-                       'candidatos_locales':len(candidates),'consultas_http':http.calls,
+                       'candidatos_locales':len(candidates),'cuotas_1x2':odds_coverage,'consultas_http':http.calls,
                        'investigaciones_web':research_count if key else 0,
                        'respuestas_cache_antigua':getattr(http,'stale_reads',0),
                        'exclusiones':dict(reason_counts),
-                       'nota':'La cobertura de proveedores gratuitos es parcial. Noticias, H2H antiguos y Transfermarkt pueden faltar.'}
+                       'nota':'Todos los partidos futuros recuperados por las API, sin límite de días. Solo locales favoritos estadísticos; sin partidos previos, no hay estimación. La cobertura de proveedores es parcial.'}
     if getattr(http,'stale_reads',0):
         data['mensaje']='Algunos datos provienen de caché anterior por fallo de conexión; comprueba el calendario.'
         for p in candidates:
@@ -132,7 +134,7 @@ def update(now=None, client=None):
             p['verificacion_contextual']='datos_desactualizados'
     if sources:
         data['estado']='ok' if candidates else 'sin_candidatos'
-        data.setdefault('mensaje','Calendario real procesado. Si no hay pronósticos, no se inventan.')
+        data.setdefault('mensaje','Calendario completo recibido y procesado. Solo locales con mayor probabilidad individual; sin datos, no se inventan.')
     else:
         data['estado']='sin_datos'
         data['mensaje']='No hay datos deportivos accesibles. Conecta football-data.org o comprueba OpenLigaDB.'
