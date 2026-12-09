@@ -1,4 +1,4 @@
-name: Actualizar Bato Picks 2.4.5 y publicar
+name: Actualizar Bato Picks 2.4.6 y publicar
 
 on:
   workflow_dispatch:
@@ -49,7 +49,7 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           MAX_ODDS_API_LEAGUES: ${{ vars.MAX_ODDS_API_LEAGUES || '4' }}
-          ODDS_LOOKAHEAD_HOURS: ${{ vars.ODDS_LOOKAHEAD_HOURS || '48' }}
+          ODDS_LOOKAHEAD_HOURS: ${{ vars.ODDS_LOOKAHEAD_HOURS || '72' }}
           THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           APP_TIMEZONE: ${{ vars.APP_TIMEZONE || 'America/Tijuana' }}
