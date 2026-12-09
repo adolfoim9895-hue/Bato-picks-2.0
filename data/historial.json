@@ -24,7 +24,17 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "local": 1.65,
+        "empate": 4.2,
+        "visita": 4.75,
+        "casa": "Bet365",
+        "capturada": "2026-12-09T03:24:24.663119+00:00",
+        "fuente": "Football-Data.co.uk",
+        "url": "https://www.football-data.co.uk/fixtures.csv",
+        "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
+      }
     },
     {
       "id": "ol:83748",
@@ -677,5 +687,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-09T03:22:40.021519+00:00"
+  "actualizado": "2026-12-09T03:24:24.663119+00:00"
 }
