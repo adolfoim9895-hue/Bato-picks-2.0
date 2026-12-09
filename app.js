@@ -20,7 +20,16 @@ const addDays = (date, delta) => {
   const dt = new Date(`${date}T12:00:00Z`); dt.setUTCDate(dt.getUTCDate()+delta); return dt.toISOString().slice(0,10);
 };
 const dateView = (d) => fmt.format(new Date(`${d}T18:00:00Z`));
-const dates = () => state.data ? Array.from({length:7},(_,i)=>addDays(state.data.inicio,i)) : [];
+const dates = () => {
+  if (!state.data) return [];
+  // Mostrar TODOS los días con encuentros retornados, no solo los próximos 7.
+  // Añadir el día inicial para mostrar el calendario de hoy, incluso sin partidos.
+  const found = new Set([state.data.inicio]);
+  for (const m of [...(state.data.partidos||[]), ...(state.data.datos_insuficientes||[])]) {
+    const d=dateKey(m.fecha); if (d) found.add(d);
+  }
+  return [...found].sort();
+};
 const imageSrc = (raw) => {try { const u=new URL(raw);return u.protocol==='https:'?u.href:''; } catch { return ''; }};
 const safeUrl = (raw) => {try {const u = new URL(raw);return u.protocol==='https:'?u.href:'';}catch{return '';}};
 const teamLogo = (name,src) => imageSrc(src) ? `<img class="team-logo" src="${esc(src)}" loading="lazy" alt="">` : `<div class="team-logo-fallback" aria-hidden="true">${esc((name||'?')[0].toUpperCase())}</div>`;
@@ -40,15 +49,17 @@ function render() {
  const updated = new Date(state.data.actualizado);
  $('#updatedShort').textContent=Number.isFinite(updated.getTime())?`Actualizado ${clockFmt.format(updated)}`:'Sin actualizar';
  const datesList=dates();
- $('#weekRange').textContent=`${dateView(datesList[0])} — ${dateView(datesList[6])}`;
+ $('#weekRange').textContent=`${dateView(datesList[0])} — ${dateView(datesList[datesList.length-1])}`;
  const today=dateKey(new Date());
  $('#days').innerHTML=datesList.map(d=>{
   const n=Number(d.slice(8,10)); const w=dateView(d).split(' ')[0].replace('.','');
   const label=d===today?'Hoy':d===addDays(today,1)?'Mañana':w;
   return `<button class="day ${d===state.date?'active':''}" type="button" data-date="${d}" aria-pressed="${d===state.date}"><span class="name">${esc(label)}</span><span class="number">${n}</span><span class="count">${fixtureCount(d)} picks</span></button>`;
  }).join('');
+ const activeDay=$('#days .day.active');
+ if(activeDay){ const bar=$('#days'); bar.scrollLeft=activeDay.offsetLeft-bar.offsetLeft-(bar.clientWidth-activeDay.offsetWidth)/2; }
  const at=datesList.indexOf(state.date);
- $('#dayPrev').disabled=at<=0; $('#dayNext').disabled=at>=6;
+ $('#dayPrev').disabled=at<=0; $('#dayNext').disabled=at>=datesList.length-1;
  document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===state.filter);b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter));});
  const query=state.query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
  const selected=matches.filter(m=>dateKey(m.fecha)===state.date)
@@ -59,15 +70,15 @@ function render() {
  const cover=state.data.cobertura || {};
  const note=$('#sourceNote'); note.classList.remove('warning');
  const compromised=['sin_datos','degradado','error'].includes(state.data.estado);
- note.textContent=`${compromised?'⚠ ':''}${state.data.mensaje||'Resultados reales'} · ${cover.ligas_con_datos??0} ligas con historial · ${cover.partidos_programados??0} juegos programados · ${cover.investigaciones_web??0} investigaciones web · ${state.data.datos_insuficientes?.length??0} sin pronóstico. ${state.data.estado==='degradado'?'CACHÉ ANTIGUA: verificar horarios.':''}`;
+ note.textContent=`${compromised?'⚠ ':''}${state.data.mensaje||'Resultados reales'} · ${cover.ligas_con_datos??0} ligas analizadas · ${cover.partidos_programados??0} juegos programados · ${cover.investigaciones_web??0} investigaciones web · ${state.data.datos_insuficientes?.length??0} sin pronóstico. ${state.data.estado==='degradado'?'CACHÉ ANTIGUA: verificar horarios.':''}`;
  if(compromised || (state.data.errores_proveedores||[]).length)note.classList.add('warning');
  $('#fixtures').innerHTML=selected.map(matchMarkup).join('');
  $('#empty').classList.toggle('hidden',selected.length>0);
- $('#emptyText').textContent=state.data.estado==='sin_datos'?'No hay un proveedor de resultados conectado. OpenLigaDB es gratuito; configura football-data.org para ampliar ligas.':'No hay locales que superen el criterio estadístico para este día. Puedes consultar los juegos sin pronóstico en la sección inferior.';
+ $('#emptyText').textContent=state.data.estado==='sin_datos'?'No hay un proveedor de resultados conectado. OpenLigaDB es gratuito; configura football-data.org para ampliar ligas.':'No hay favoritos locales según el modelo para este día. Los partidos no favoritos y sin estadísticas se muestran abajo.';
  const insufficient=(state.data.datos_insuficientes||[]).filter(m=>dateKey(m.fecha)===state.date)
   .filter(m=>[m.local,m.visita,m.liga].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query));
  $('#unratedCount').textContent=`${insufficient.length} encuentros`;
- $('#unratedItems').innerHTML=insufficient.slice(0,80).map(x=>`<div class="unrated-item"><b>${esc(x.local)} — ${esc(x.visita)}</b><small>${esc(x.liga)} · ${esc(x.motivo)} (${esc(x.detalle)})</small></div>`).join('')||'<p>No hay encuentros sin pronóstico registrados para este día.</p>';
+ $('#unratedItems').innerHTML=insufficient.map(x=>`<div class="unrated-item"><b>${esc(x.local)} — ${esc(x.visita)}</b><small>${esc(x.liga)} · ${esc(x.motivo)} (${esc(x.detalle)})</small></div>`).join('')||'<p>No hay encuentros sin pronóstico registrados para este día.</p>';
  // Los botones de favoritos deben sobrevivir al rerender.
 
  document.querySelectorAll('.star').forEach(btn=>btn.addEventListener('click',()=>{
@@ -79,14 +90,15 @@ function render() {
 function matchMarkup(m) {
  const ps=m.probabilidades||{local:0,empate:0,visita:0};
  const high=m.confianza==='alta';
+ const provisional=!!m.muestra_preliminar;
  const odd=m.cuotas||{};
  const hasOdds=[odd.local,odd.empate,odd.visita].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>1);
  const oddStr=(v)=>Number(v).toFixed(2);
  const oddHtml=hasOdds ? `<section class="odds-section" aria-label="Cuotas prepartido 1X2"><div class="odds-heading">Cuotas prepartido (1X2) · ${esc(odd.casa||'Fuente no especificada')}</div><div class="odds-columns"><span>Local <b>${esc(oddStr(odd.local))}</b></span><span>Empate <b>${esc(oddStr(odd.empate))}</b></span><span>Visita <b>${esc(oddStr(odd.visita))}</b></span></div><small>Football-Data.co.uk · consulta ${esc(odd.capturada?new Date(odd.capturada).toLocaleString('es-MX',{timeZone:TZ}):'no indicada')} (Tijuana). No es necesariamente cuota de cierre.</small></section>` : `<div class="odds-missing">Cuotas prepartido: No disponibles para este encuentro.</div>`;
  const isFav=state.favorites.has(String(m.id));
  const lg=imageSrc(m.liga_logo)?`<img class="league-logo" src="${esc(m.liga_logo)}" alt="">`:'';
- const hrec=(m.form?.local||[]).slice(0,5);
- const arec=(m.form?.visita||[]).slice(0,5);
+ const hrec=((m.forma||m.form)?.local||[]).slice(0,5);
+ const arec=((m.forma||m.form)?.visita||[]).slice(0,5);
  const recent=(records)=>records.length?`<div class="form-row">${records.map(r=>`<span class="form-tag ${String(r.resultado||'').toLowerCase()}" title="${esc((r.lugar||'')+' contra '+(r.rival||''))}">${esc(r.resultado)} ${esc(r.marcador)} · ${esc(r.rival)} (posición ${esc(r.rival_posicion??'—')}, PPG ${esc(r.rival_ppg??'—')})</span>`).join('')}</div>`:'<p>Sin historial suficiente.</p>';
  const warnings=(m.advertencias||[]).map(w=>`<p class="warningline">⚠ ADVERTENCIA: ${esc(w)}</p>`).join('');
  const h2h=(m.h2h||[]).length?`<p>${m.h2h.slice(0,5).map(x=>`${esc(x.fecha)}: ${esc(x.local)} ${esc(x.marcador)} ${esc(x.visita)}`).join('<br>')}</p>`:'<p>Sin H2H confirmado: no se inventan enfrentamientos anteriores.</p>';
@@ -105,7 +117,7 @@ function matchMarkup(m) {
   <div class="prob-bars" role="img" aria-label="Local ${ps.local}%, empate ${ps.empate}%, visita ${ps.visita}%"><div class="prob-bar-home" style="width:${Number(ps.local)}%"></div><div class="prob-bar-draw" style="width:${Number(ps.empate)}%"></div><div class="prob-bar-away" style="width:${Number(ps.visita)}%"></div></div>
   <div class="probs"><span>Local ${ps.local}%</span><span>Empate ${ps.empate}%</span><span>Visita ${ps.visita}%</span></div>
   ${oddHtml}
-  <div class="game-bottom"><div><div class="pickline">Gana ${esc(m.local)} · <strong>${ps.local}%</strong></div><div class="score">Marcador más probable: <b>${esc(m.marcador)}</b> · Goles estimados: ${esc(m.goles_esperados?.local??'?')}–${esc(m.goles_esperados?.visita??'?')}</div></div><div class="confidence ${high?'alta':'media'}">${high?'✦ ESTADÍSTICA ALTA':'◈ ESTADÍSTICA MEDIA'}</div></div>
+  <div class="game-bottom"><div><div class="pickline">Gana ${esc(m.local)} · <strong>${ps.local}%</strong></div><div class="score">Marcador más probable: <b>${esc(m.marcador)}</b> · Goles estimados: ${esc(m.goles_esperados?.local??'?')}–${esc(m.goles_esperados?.visita??'?')}</div></div><div class="confidence ${high?'alta':'media'}">${high?'✦ ESTADÍSTICA ALTA':provisional?'◈ MUESTRA LIMITADA':'◈ ESTADÍSTICA MEDIA'}</div></div>
   <p class="context-notice">🔴 ADVERTENCIA · Bajas, alineaciones y rotaciones ${esc(m.verificacion_contextual === 'datos_desactualizados' ? 'con datos posiblemente desactualizados' : m.verificacion_contextual === 'riesgos_reportados' ? 'con posibles riesgos reportados' : 'no verificadas')}. La etiqueta indica solo confianza estadística.</p>
   <details class="details"><summary>Ver análisis · Forma, rivales, H2H y advertencias</summary><div class="details-body">
   <div class="details-grid"><div class="item"><span>Historial del local en casa</span><strong>${Number(m.muestra?.local_casa||0)} partidos</strong></div><div class="item"><span>Historial del visitante fuera</span><strong>${Number(m.muestra?.visita_fuera||0)} partidos</strong></div><div class="item"><span>Puntos/partido del local</span><strong>${esc(m.rivales?.ppg_local??'—')}</strong></div><div class="item"><span>Puntos/partido visitante</span><strong>${esc(m.rivales?.ppg_visita??'—')}</strong></div></div>
@@ -130,7 +142,7 @@ function matchMarkup(m) {
 
 $('#days').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-date]');if(!btn)return;state.date=btn.dataset.date;render();});
 $('#dayPrev').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>0){state.date=dates()[i-1];render();}});
-$('#dayNext').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>=0&&i<6){state.date=dates()[i+1];render();}});
+$('#dayNext').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>=0&&i<dates().length-1){state.date=dates()[i+1];render();}});
 $('#filterPills').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-filter]');if(!btn)return;state.filter=btn.dataset.filter;render();});
 $('#search').addEventListener('input',(ev)=>{state.query=ev.target.value;render();});
 $('#aboutBtn').addEventListener('click',()=>$('#aboutDialog').showModal());

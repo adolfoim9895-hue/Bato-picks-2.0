@@ -1,17 +1,17 @@
-# Radar Local / Bato Picks 2.3 · Repositorio nuevo
+# Radar Local / Bato Picks 2.4 · Repositorio actualizado
 
-Aplicación web progresiva (PWA) para Android y GitHub Pages que busca **favoritos locales** de los próximos siete días, sin cuotas del casino y sin dependencias de API-Football.
+Aplicación web progresiva (PWA) para Android y GitHub Pages que busca **favoritos locales** del calendario disponible de las API; muestra cuotas 1X2 solo como referencia y sin dependencias de API-Football.
 
 **Importante:** la distribución incluye el programa, las pruebas y una respuesta inicial vacía. NO incluye partidos ni porcentajes ficticios. GitHub Actions descarga los datos reales después de instalarla. La cobertura mundial **no** está garantizada con proveedores gratuitos.
 
 ## Instalación desde cero (sin editar archivos)
 
 1. En GitHub pulsa **New repository** y crea un repositorio **público**, por ejemplo `radar-local`. **No marques** las opciones para agregar README, `.gitignore` o licencia: el ZIP ya los trae. Utiliza `main` como rama principal.
-2. Descarga `radar-local-bato-picks-2.1-repositorio-nuevo.zip` y **descomprímelo**. La raíz descomprimida debe contener `index.html`, `app.js`, `styles.css`, `scripts/`, `tests/`, `data/` y **`.github/workflows/`**. GitHub **no** descomprime un ZIP subido como archivo.
+2. Descarga `Bato_Picks_2_4_completo.zip` y **descomprímelo**. La raíz descomprimida debe contener `index.html`, `app.js`, `styles.css`, `scripts/`, `tests/`, `data/` y **`.github/workflows/`**. GitHub **no** descomprime un ZIP subido como archivo.
 3. Sube **todo el contenido descomprimido** a la raíz del repositorio (sin agregar una carpeta exterior). Desde una computadora puedes arrastrar carpetas y archivos a **Add file → Upload files**, comprobando que la carpeta oculta `.github` se haya conservado. Si tu navegador no permite cargar carpetas, usa Git (alternativa más segura indicada abajo).
 4. Opcional pero recomendado: crea un token GRATUITO en <https://www.football-data.org/>. En el repositorio entra a **Settings → Secrets and variables → Actions → Secrets → New repository secret**, nombre `FOOTBALL_DATA_TOKEN`, valor tu token. **Sin este token** la app intenta utilizar OpenLigaDB y puede mostrar menos ligas, pero seguirá funcionando sin pagar OpenAI.
 5. En **Settings → Pages → Build and deployment → Source** selecciona **GitHub Actions**.
-6. En **Actions** selecciona **Actualizar Bato Picks 2.1 y publicar** → **Run workflow** → ejecuta sobre `main`. Si GitHub ejecutó una publicación antes de configurar Pages y falló, vuelve a ejecutarla.
+6. En **Actions** selecciona **Actualizar Bato Picks 2.4 y publicar** → **Run workflow** → ejecuta sobre `main`. Si GitHub ejecutó una publicación antes de configurar Pages y falló, vuelve a ejecutarla.
 7. Comprueba en el registro los pasos **Ejecutar todas las pruebas**, **Consultar fuentes y modelar partidos**, **Comprobar JSON** y **Publicar GitHub Pages**. En **Settings → Pages** aparece la URL, usualmente `https://TU-USUARIO.github.io/radar-local/`.
 8. En Android abre esa URL con Chrome → menú **⋮** → **Instalar aplicación** o **Añadir a la pantalla principal**.
 
@@ -19,12 +19,12 @@ Aplicación web progresiva (PWA) para Android y GitHub Pages que busca **favorit
 
 ### Alternativa fiable para subir todas las carpetas con Git
 
-Desde una computadora con Git instalado, coloca los **23 archivos y carpetas contenidos** en una carpeta local vacía y ejecuta ahí:
+Desde una computadora con Git instalado, coloca los archivos y carpetas del proyecto en una carpeta local vacía y ejecuta ahí:
 
 ```bash
 git init -b main
 git add .
-git commit -m "Instalar Radar Local 2.1"
+git commit -m "Instalar Radar Local 2.4"
 git remote add origin https://github.com/TU-USUARIO/radar-local.git
 git push -u origin main
 ```
@@ -69,8 +69,8 @@ La actualización programada ocurre aproximadamente dos veces al día, con demor
 
 - El modelo calcula goles esperados con Poisson independiente, promedios casa/fuera, forma y Elo. La lista H2H es **descriptiva** y no altera porcentajes sin validación.
 - **Alta (ESTADÍSTICA):** el local debe tener P(victoria) ≥75%; al menos 55 partidos de liga previos, 8 de cada equipo y 5 del local en casa / visitante fuera; y la validación **walk-forward** debe incluir al menos 25 favoritos anteriores con P≥75%, frecuencia observada de victoria ≥70% y diferencia absoluta entre frecuencia y predicción media ≤10 puntos porcentuales. Son **criterios de evaluación**, no garantías ni un porcentaje de «confianza» inventado. Si falta evidencia suficiente, permanece como media.
-- **Media (ESTADÍSTICA):** local con probabilidad calculada de al menos 60% que no supera todos los requisitos de alta.
-- **DATOS INSUFICIENTES:** faltan resultados para calcular una probabilidad. Los encuentros que no alcanzan 60% se muestran por separado como «Local no favorito» y no se inventan cifras.
+- **Media (ESTADÍSTICA):** local con probabilidad calculada mayor que la de cada uno de los demás resultados, pero que no supera los requisitos de alta. Sin mínimo de 60%.
+- **DATOS INSUFICIENTES:** faltan resultados anteriores de la liga para calcular un favorito del modelo. Los encuentros donde el local no es el resultado más probable se listan como «No favorito local».
 - **Verificación contextual, separada de la clasificación:** aun en categoría alta, lesiones, sanciones, alineaciones y rotaciones pueden aparecer como **NO VERIFICADAS**. Si la búsqueda opcional señala una noticia, la muestra como posible riesgo por comprobar, no como lesión confirmada. Esos avisos **no fuerzan la confianza media**, ni modifican arbitrariamente las probabilidades.
 - Se muestra el número de partidos históricos comprobados, tasa observada, diferencia de calibración, Brier e intervalo Wilson 95%. Datos sintéticos se usan **solo en tests**, jamás en la app publicada.
 
@@ -78,7 +78,7 @@ La actualización programada ocurre aproximadamente dos veces al día, con demor
 
 ## Archivos y automatización
 
-Los **23 archivos** conservan su estructura original:
+El proyecto conserva su estructura original. Entre sus archivos se encuentran:
 
 ```text
 .github/workflows/publicar.yml
@@ -160,3 +160,13 @@ Código del proyecto bajo su `LICENSE`. Los derechos de resultados y escudos per
 - CSV fuente: `https://www.football-data.co.uk/fixtures.csv` (respaldo: `https://football-data.co.uk/matches/resources/fixtures.csv`). Su reutilización, redistribución pública o monetización requiere verificar los términos del proveedor.
 - Al bajar el Excel verás `Cuota local (1)`, `Cuota empate (X)`, `Cuota visitante (2)`, `Casa / referencia`, `Fecha consulta cuota (UTC)` y URL de la fuente.
 - Para quienes ya tienen historial de Bato Picks 2.2: **NO borren `data/historial.json`** al actualizar. El archivo incluye los pronósticos registrados y no se reemplaza por el historial vacío del ZIP.
+
+
+## Bato Picks 2.4 — Solo favoritos locales, sin otros filtros de entrada
+
+- Se analiza **todo partido futuro programado** que devuelvan las APIs configuradas, incluso más allá de siete días. La interfaz muestra todas las fechas con encuentros y permite navegar entre ellas.
+- **Único filtro de selección:** la probabilidad del local calculada por el modelo es estrictamente mayor que la de empate **y** que la de victoria visitante. No hay mínimos de 60%, 40% ni cantidad de encuentros por equipo/estadio para entrar.
+- Con alguna información histórica de liga, el motor usa promedios suavizados aunque no haya partidos previos de un equipo; añade una **advertencia de muestra limitada**. Una predicción con muy poca información no debe interpretarse como confiable.
+- Cuando no hay **ningún resultado previo en la liga**, no existe base para estimar un favorito del modelo; se mantiene visible en «Partidos sin pronóstico», sin porcentajes inventados. Los partidos no favoritos también aparecen allí.
+- El resto queda igual: cuotas 1X2 cuando existan, historial automático, Excel, etiquetas alta/media por validación. No se añaden ligas no disponibles en las APIs actuales.
+- No sobreescribas `data/historial.json` si ya tiene registros; conserva la versión existente de GitHub. **No incluyas `data/historial.json` en la subida de solo cambios.**

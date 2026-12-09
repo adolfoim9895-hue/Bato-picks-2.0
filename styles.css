@@ -23,3 +23,8 @@
 .odds-columns b{font-size:17px;color:#f4faff;font-variant-numeric:tabular-nums}
 .odds-section small{display:block;margin-top:8px;font-size:10px;color:#9eb5c7;line-height:1.4}
 .odds-missing{margin:8px 15px 12px;color:#9fb4c4;font-size:11px}
+
+/* Bato Picks 2.4: calendario de todas las fechas retornadas, desplazable horizontalmente. */
+.days{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain;padding-bottom:4px}
+.days .day{flex:0 0 67px;min-width:67px;scroll-snap-align:center}
+@media(max-width:650px){.days .day{flex-basis:55px;min-width:55px}}
