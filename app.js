@@ -3,7 +3,7 @@
 'use strict';
 const $ = (sel) => document.querySelector(sel);
 const TZ = 'America/Tijuana';
-const state = {data:null, calendar:null, drawnDate:null, date:null, filter:'todos', query:'', favorites:new Set()};
+const state = {data:null, calendar:null, drawnDate:null, date:null, filter:'todos', query:'', scoreFilter:'', scoreQuery:'', favorites:new Set()};
 try { state.favorites = new Set(JSON.parse(localStorage.getItem('radar_local_favoritos') || '[]')); } catch {}
 
 const fmt = new Intl.DateTimeFormat('es-MX', {timeZone:TZ, weekday:'short', day:'numeric', month:'short'});
@@ -23,6 +23,22 @@ const dateKey = (value) => {
   if (typeof value === 'string') dateKeyCache.set(value,result);
   return result;
 };
+// Convierte 2-0, 2:0, 2 vs 0 y 2 x 0 a una misma clave exacta.
+// Se utiliza UNICAMENTE el marcador principal (m.marcador), no los alternativos.
+const normalizeScore = (value) => {
+  const text=String(value??'').trim().toLowerCase().replace(/\s+/g,'')
+    .replace(/[–—:]/g,'-').replace(/vs?\.?|x|a/g,'-');
+  const m=/^(\d{1,2})-(\d{1,2})$/.exec(text);
+  return m?`${Number(m[1])}-${Number(m[2])}`:'';
+};
+const scoreMatches = (score) => {
+  const typed=state.scoreQuery.trim();
+  if(!typed)return !state.scoreFilter||score===state.scoreFilter;
+  const exact=normalizeScore(typed);
+  if(exact)return score===exact;
+  const partial=typed.replace(/\s+/g,'').replace(/[–—:]/g,'-');
+  return /^\d{1,2}-?$/.test(partial) && score.startsWith(partial);
+};
 const addDays = (date, delta) => {
   const dt = new Date(`${date}T12:00:00Z`); dt.setUTCDate(dt.getUTCDate()+delta); return dt.toISOString().slice(0,10);
 };
@@ -33,13 +49,19 @@ const buildCalendar = (data) => {
   const today=dateKey(new Date());
   const days=Array.from({length:7},(_,i)=>addDays(today,i));
   const permitted=new Set(days);
-  const byDay=new Map(), unratedByDay=new Map(), counts=new Map();
+  const byDay=new Map(), unratedByDay=new Map(), counts=new Map(), scoresByDay=new Map();
   for (const m of (data.partidos||[])) {
     const d=dateKey(m.fecha);
     if (!permitted.has(d)) continue;
     if (!byDay.has(d)) byDay.set(d,[]);
     byDay.get(d).push(m);
     counts.set(d,(counts.get(d)||0)+1);
+    const score=normalizeScore(m.marcador);
+    if(score){
+      if(!scoresByDay.has(d))scoresByDay.set(d,new Map());
+      const countsOfDay=scoresByDay.get(d);
+      countsOfDay.set(score,(countsOfDay.get(score)||0)+1);
+    }
   }
   for (const m of (data.datos_insuficientes||[])) {
     const d=dateKey(m.fecha);
@@ -47,7 +69,7 @@ const buildCalendar = (data) => {
     if (!unratedByDay.has(d)) unratedByDay.set(d,[]);
     unratedByDay.get(d).push(m);
   }
-  return {dates:days,byDay,unratedByDay,counts,
+  return {dates:days,byDay,unratedByDay,counts,scoresByDay,
     high:(data.partidos||[]).filter(m=>permitted.has(dateKey(m.fecha))&&m.confianza==='alta').length,
     medium:(data.partidos||[]).filter(m=>permitted.has(dateKey(m.fecha))&&m.confianza==='media').length};
 };
@@ -91,10 +113,20 @@ function render() {
  const at=datesList.indexOf(state.date);
  $('#dayPrev').disabled=at<=0; $('#dayNext').disabled=at>=datesList.length-1;
  document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===state.filter);b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter));});
+ // Listar cada marcador principal distinto del DÍA, incluso los que no
+ // cumplan un filtro adicional de confianza o la búsqueda de equipo.
+ const scoreCounts=state.calendar.scoresByDay.get(state.date)||new Map();
+ const scoreItems=[...scoreCounts].sort((a,b)=>b[1]-a[1] || Number(a[0].split('-')[0])-Number(b[0].split('-')[0]) || Number(a[0].split('-')[1])-Number(b[0].split('-')[1]));
+ const typedScore=normalizeScore(state.scoreQuery);
+ const activeScore=state.scoreQuery.trim()?typedScore:state.scoreFilter;
+ $('#scoreSummary').textContent=`${scoreItems.length} marcadores distintos`;
+ $('#scorePills').innerHTML=`<button type="button" class="score-pill ${!state.scoreFilter&&!state.scoreQuery.trim()?'active':''}" data-score="" aria-pressed="${!state.scoreFilter&&!state.scoreQuery.trim()}">Todos <small>${fixtureCount(state.date)}</small></button>` + scoreItems.map(([score,n])=>`<button type="button" class="score-pill ${activeScore===score?'active':''}" data-score="${esc(score)}" aria-pressed="${activeScore===score}">${esc(score)} <small>${n}</small></button>`).join('');
+ $('#scoreHelp').textContent=state.scoreQuery.trim()&&!typedScore?'Escribe un marcador completo (por ejemplo 1-1 o 2 vs 0); también puedes buscar los que empiezan por 2-.':'Se filtra por el marcador final MÁS PROBABLE de cada partido, no por todos los resultados posibles.';
  const query=state.query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
  const selected=(state.calendar.byDay.get(state.date)||[])
   .filter(m=>state.filter==='todos'||(state.filter==='favoritos'?state.favorites.has(String(m.id)):state.filter===m.confianza))
   .filter(m=>[m.local,m.visita,m.liga,m.pais].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query))
+  .filter(m=>scoreMatches(normalizeScore(m.marcador)))
   .sort((a,b)=>b.probabilidades.local-a.probabilidades.local);
  $('#dayCount').textContent=`${selected.length} partidos`;
  const cover=state.data.cobertura || {};
@@ -104,7 +136,7 @@ function render() {
  if(compromised || (state.data.errores_proveedores||[]).length)note.classList.add('warning');
  $('#fixtures').innerHTML=selected.map(matchMarkup).join('');
  $('#empty').classList.toggle('hidden',selected.length>0);
- $('#emptyText').textContent=state.data.estado==='sin_datos'?'No hay un proveedor de resultados conectado. OpenLigaDB es gratuito; configura football-data.org para ampliar ligas.':'No hay favoritos locales según el modelo para este día. Los partidos no favoritos y sin estadísticas se muestran abajo.';
+ $('#emptyText').textContent=state.data.estado==='sin_datos'?'No hay un proveedor de resultados conectado. OpenLigaDB es gratuito; configura football-data.org para ampliar ligas.':(state.scoreFilter||state.scoreQuery.trim())?'Ningún favorito local coincide con ese marcador y los demás filtros. Elige «Todos» en marcadores o prueba otra fecha.':'No hay favoritos locales según el modelo o los otros filtros para este día. Los partidos no favoritos y sin estadísticas se muestran abajo.';
  const insufficient=(state.calendar.unratedByDay.get(state.date)||[])
   .filter(m=>[m.local,m.visita,m.liga].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query));
  $('#unratedCount').textContent=`${insufficient.length} encuentros`;
@@ -170,10 +202,25 @@ function matchMarkup(m) {
  </article>`;
 }
 
-$('#days').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-date]');if(!btn)return;state.date=btn.dataset.date;render();});
-$('#dayPrev').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>0){state.date=dates()[i-1];render();}});
-$('#dayNext').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>=0&&i<dates().length-1){state.date=dates()[i+1];render();}});
+// Al cambiar de día, mostrar TODOS los marcadores del nuevo día.
+function changeDay(day){
+ if(!dates().includes(day)||day===state.date)return;
+ state.date=day;state.scoreFilter='';state.scoreQuery='';$('#scoreSearch').value='';render();
+}
+$('#days').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-date]');if(btn)changeDay(btn.dataset.date);});
+$('#dayPrev').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>0)changeDay(dates()[i-1]);});
+$('#dayNext').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>=0&&i<dates().length-1)changeDay(dates()[i+1]);});
 $('#filterPills').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-filter]');if(!btn)return;state.filter=btn.dataset.filter;render();});
+$('#scorePills').addEventListener('click',(ev)=>{
+ const btn=ev.target.closest('[data-score]');if(!btn)return;
+ state.scoreFilter=btn.dataset.score;
+ state.scoreQuery='';$('#scoreSearch').value='';render();
+});
+let scoreTimer;
+$('#scoreSearch').addEventListener('input',(ev)=>{
+ state.scoreQuery=ev.target.value;state.scoreFilter='';
+ clearTimeout(scoreTimer);scoreTimer=setTimeout(render,120);
+});
 let searchTimer;
 $('#search').addEventListener('input',(ev)=>{
  state.query=ev.target.value;

@@ -28,3 +28,18 @@
 .days{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain;padding-bottom:4px}
 .days .day{flex:0 0 67px;min-width:67px;scroll-snap-align:center}
 @media(max-width:650px){.days .day{flex-basis:55px;min-width:55px}}
+
+
+/* Bato Picks 2.4.3: búsqueda y filtro de marcadores principales, solo día activo. */
+.score-filter{margin:0 0 14px;padding:14px;border-radius:12px;background:#111e30;border:1px solid #30445a}
+.score-filter-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.score-filter-title b{font-size:11px;letter-spacing:.8px;color:#c1d4e4}
+.score-filter-title span{font-size:11px;color:#98abc1;white-space:nowrap}
+.score-search{max-width:none;width:100%;height:40px;margin-bottom:11px}
+.score-pills{display:flex;flex-wrap:wrap;gap:7px}
+.score-pill{background:#1a2a40;border:1px solid #38506a;border-radius:9px;padding:8px 11px;min-height:36px;color:#d3e0ee;font-size:12px;font-weight:750;white-space:nowrap}
+.score-pill.active{background:#165a49;border-color:#21d69a;color:#fff}
+.score-pill small{font-size:10px;font-weight:700;color:#a9c2d6;margin-left:4px}
+.score-pill.active small{color:#c3ffeb}
+.score-filter-help{font-size:11px;line-height:1.45;color:#8da4ba;margin:10px 1px 0}
+@media(max-width:650px){.score-filter{padding:12px}.score-filter-title b{font-size:10px}.score-filter-title span{font-size:10px}.score-pill{padding:8px 10px}}
