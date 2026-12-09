@@ -65,6 +65,31 @@ class FallbackOddsTests(unittest.TestCase):
         self.assertFalse('cuotas' in far)
         self.assertEqual(call_log[0],('soccer_spain_la_liga','SECRET'))
         self.assertEqual(count['candidatos_sin_cuota'],2)
+    def test_german_team_aliases_do_not_drop_supported_matches(self):
+        p=pred(home='1. FC Magdeburg',away='1. FC Nürnberg',league='2. Bundesliga',country='Alemania')
+        e=event(home='Magdeburg',away='Nurnberg')
+        self.assertEqual(find_match(p,[e],NOW)['local'],3.05)
+        p2=pred(home='Hamburger SV',away='FC Schalke 04',league='Bundesliga',country='Alemania')
+        e2=event(home='Hamburg',away='Schalke')
+        self.assertEqual(find_match(p2,[e2],NOW)['empate'],3.04)
+        p3=pred(home='DSC Arminia Bielefeld',away='1. FC Kaiserslautern',league='2. Bundesliga',country='Alemania')
+        e3=event(home='Arminia Bielefeld',away='Kaiserslautern')
+        self.assertEqual(find_match(p3,[e3],NOW)['visita'],2.56)
+
+    def test_72_hour_window_includes_matches_about_60_hours_away(self):
+        p=pred(minutes=60*60)
+        e=event(minutes=60*60)
+        calls=[]
+        def fake(sport,key):
+            calls.append(sport)
+            return [e],None
+        stats=enrich([p],key='SECRET',now=NOW,fetcher=fake,horizon_hours=72)
+        self.assertEqual(stats['con_cuotas'],1)
+        self.assertEqual(calls,['soccer_spain_la_liga'])
+        p2=pred(minutes=74*60)
+        stats2=enrich([p2],key='SECRET',now=NOW,fetcher=fake,horizon_hours=72)
+        self.assertEqual(stats2['con_cuotas'],0)
+
     def test_absent_api_key_skips_everything(self):
         p=pred()
         self.assertEqual(enrich([p],now=NOW)['ligas_consultadas'],0)
