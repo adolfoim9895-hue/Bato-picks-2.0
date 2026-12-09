@@ -1,4 +1,4 @@
-name: Actualizar Bato Picks 2.1 y publicar
+name: Actualizar Bato Picks 2.2 y publicar
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
     - cron: '17 13,21 * * *'
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -41,6 +41,8 @@ jobs:
           node --check app.js
           node --check sw.js
           python scripts/validate_data.py
+      - name: Instalar generador de Excel
+        run: python -m pip install "XlsxWriter>=3.2,<4"
       - name: Consultar fuentes y modelar partidos
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
@@ -52,13 +54,24 @@ jobs:
           FD_COMPETITIONS: ${{ vars.FD_COMPETITIONS || 'PL,PD,BL1,SA,FL1,DED,PPL,BSA,ELC' }}
           RADAR_USER_AGENT: RadarLocalBatoPicks/2.1 (+https://github.com)
         run: python scripts/update.py
+      - name: Crear Excel del historial
+        run: python scripts/export_history.py
+      - name: Guardar historial acumulado en GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historial.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar historial de pronósticos y resultados"
+            git push origin HEAD:main
+          fi
       - name: Comprobar JSON antes de publicar
         run: python scripts/validate_data.py
       - name: Crear sitio público sin secretos ni caché interna
         run: |
           mkdir -p _site/data
           cp index.html styles.css app.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png _site/
-          cp data/predictions.json _site/data/
+          cp data/predictions.json data/historial.json data/historial.xlsx _site/data/
           touch _site/.nojekyll
           if grep -R -E '(sk-proj-|APISPORTS_KEY|FOOTBALL_DATA_TOKEN|OPENAI_API_KEY)' _site/data _site/app.js; then
             echo 'ERROR: posible clave o nombre de secreto en la publicación'; exit 1
