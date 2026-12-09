@@ -3,39 +3,64 @@
 'use strict';
 const $ = (sel) => document.querySelector(sel);
 const TZ = 'America/Tijuana';
-const state = {data:null, date:null, filter:'todos', query:'', favorites:new Set()};
+const state = {data:null, calendar:null, drawnDate:null, date:null, filter:'todos', query:'', favorites:new Set()};
 try { state.favorites = new Set(JSON.parse(localStorage.getItem('radar_local_favoritos') || '[]')); } catch {}
 
 const fmt = new Intl.DateTimeFormat('es-MX', {timeZone:TZ, weekday:'short', day:'numeric', month:'short'});
 const clockFmt = new Intl.DateTimeFormat('es-MX',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false});
 const esc = (v) => String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+// Reusar el formateador y memorizar fechas de encuentros: evita crear miles
+// de Intl.DateTimeFormat al navegar entre cientos de jornadas.
+const keyFmt = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+const dateKeyCache = new Map();
 const dateKey = (value) => {
+  if (typeof value === 'string' && dateKeyCache.has(value)) return dateKeyCache.get(value);
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return '';
-  const parts = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+  const parts = keyFmt.formatToParts(date);
   const o = Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
-  return `${o.year}-${o.month}-${o.day}`;
+  const result = `${o.year}-${o.month}-${o.day}`;
+  if (typeof value === 'string') dateKeyCache.set(value,result);
+  return result;
 };
 const addDays = (date, delta) => {
   const dt = new Date(`${date}T12:00:00Z`); dt.setUTCDate(dt.getUTCDate()+delta); return dt.toISOString().slice(0,10);
 };
 const dateView = (d) => fmt.format(new Date(`${d}T18:00:00Z`));
-const dates = () => {
-  if (!state.data) return [];
-  // Mostrar TODOS los días con encuentros retornados, no solo los próximos 7.
-  // Añadir el día inicial para mostrar el calendario de hoy, incluso sin partidos.
-  const found = new Set([state.data.inicio]);
-  for (const m of [...(state.data.partidos||[]), ...(state.data.datos_insuficientes||[])]) {
-    const d=dateKey(m.fecha); if (d) found.add(d);
+// Indexar una sola vez; cambiar de día o filtro deja de escanear todo el calendario.
+const buildCalendar = (data) => {
+  const byDay = new Map(), unratedByDay = new Map(), counts = new Map();
+  const found = new Set([data.inicio]);
+  for (const m of (data.partidos||[])) {
+    const d=dateKey(m.fecha);
+    if (!d) continue;
+    found.add(d);
+    if (!byDay.has(d)) byDay.set(d,[]);
+    byDay.get(d).push(m);
+    counts.set(d,(counts.get(d)||0)+1);
   }
-  return [...found].sort();
+  for (const m of (data.datos_insuficientes||[])) {
+    const d=dateKey(m.fecha);
+    if (!d) continue;
+    found.add(d);
+    if (!unratedByDay.has(d)) unratedByDay.set(d,[]);
+    unratedByDay.get(d).push(m);
+  }
+  return {
+    dates:[...found].sort(), byDay, unratedByDay, counts,
+    high:(data.partidos||[]).filter(m=>m.confianza==='alta').length,
+    medium:(data.partidos||[]).filter(m=>m.confianza==='media').length
+  };
 };
+const dates = () => state.calendar?.dates||[];
 const imageSrc = (raw) => {try { const u=new URL(raw);return u.protocol==='https:'?u.href:''; } catch { return ''; }};
 const safeUrl = (raw) => {try {const u = new URL(raw);return u.protocol==='https:'?u.href:'';}catch{return '';}};
 const teamLogo = (name,src) => imageSrc(src) ? `<img class="team-logo" src="${esc(src)}" loading="lazy" alt="">` : `<div class="team-logo-fallback" aria-hidden="true">${esc((name||'?')[0].toUpperCase())}</div>`;
-const fixtureCount = (d) => state.data.partidos.filter(m=>dateKey(m.fecha)===d).length;
+const fixtureCount = (d) => state.calendar?.counts.get(d)||0;
 function setData(data) {
  state.data=data;
+ state.calendar=buildCalendar(data);
+ state.drawnDate=null;
  const today=dateKey(new Date());
  state.date=dates().includes(today)?today:dates()[0];
  render();
@@ -44,25 +69,29 @@ function render() {
  if(!state.data)return;
  const matches=state.data.partidos;
  $('#totalCount').textContent=matches.length;
- $('#highCount').textContent=matches.filter(m=>m.confianza==='alta').length;
- $('#mediumCount').textContent=matches.filter(m=>m.confianza==='media').length;
+ $('#highCount').textContent=state.calendar.high;
+ $('#mediumCount').textContent=state.calendar.medium;
  const updated = new Date(state.data.actualizado);
  $('#updatedShort').textContent=Number.isFinite(updated.getTime())?`Actualizado ${clockFmt.format(updated)}`:'Sin actualizar';
  const datesList=dates();
  $('#weekRange').textContent=`${dateView(datesList[0])} — ${dateView(datesList[datesList.length-1])}`;
- const today=dateKey(new Date());
- $('#days').innerHTML=datesList.map(d=>{
-  const n=Number(d.slice(8,10)); const w=dateView(d).split(' ')[0].replace('.','');
-  const label=d===today?'Hoy':d===addDays(today,1)?'Mañana':w;
-  return `<button class="day ${d===state.date?'active':''}" type="button" data-date="${d}" aria-pressed="${d===state.date}"><span class="name">${esc(label)}</span><span class="number">${n}</span><span class="count">${fixtureCount(d)} picks</span></button>`;
- }).join('');
- const activeDay=$('#days .day.active');
- if(activeDay){ const bar=$('#days'); bar.scrollLeft=activeDay.offsetLeft-bar.offsetLeft-(bar.clientWidth-activeDay.offsetWidth)/2; }
+ // El calendario solo se redibuja al cambiar de fecha, no cada vez que se teclea.
+ if(state.drawnDate!==state.date){
+  const today=dateKey(new Date());
+  $('#days').innerHTML=datesList.map(d=>{
+   const n=Number(d.slice(8,10)); const w=dateView(d).split(' ')[0].replace('.','');
+   const label=d===today?'Hoy':d===addDays(today,1)?'Mañana':w;
+   return `<button class="day ${d===state.date?'active':''}" type="button" data-date="${d}" aria-pressed="${d===state.date}"><span class="name">${esc(label)}</span><span class="number">${n}</span><span class="count">${fixtureCount(d)} picks</span></button>`;
+  }).join('');
+  const activeDay=$('#days .day.active');
+  if(activeDay){const bar=$('#days');bar.scrollLeft=activeDay.offsetLeft-bar.offsetLeft-(bar.clientWidth-activeDay.offsetWidth)/2;}
+  state.drawnDate=state.date;
+ }
  const at=datesList.indexOf(state.date);
  $('#dayPrev').disabled=at<=0; $('#dayNext').disabled=at>=datesList.length-1;
  document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===state.filter);b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter));});
  const query=state.query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
- const selected=matches.filter(m=>dateKey(m.fecha)===state.date)
+ const selected=(state.calendar.byDay.get(state.date)||[])
   .filter(m=>state.filter==='todos'||(state.filter==='favoritos'?state.favorites.has(String(m.id)):state.filter===m.confianza))
   .filter(m=>[m.local,m.visita,m.liga,m.pais].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query))
   .sort((a,b)=>b.probabilidades.local-a.probabilidades.local);
@@ -75,7 +104,7 @@ function render() {
  $('#fixtures').innerHTML=selected.map(matchMarkup).join('');
  $('#empty').classList.toggle('hidden',selected.length>0);
  $('#emptyText').textContent=state.data.estado==='sin_datos'?'No hay un proveedor de resultados conectado. OpenLigaDB es gratuito; configura football-data.org para ampliar ligas.':'No hay favoritos locales según el modelo para este día. Los partidos no favoritos y sin estadísticas se muestran abajo.';
- const insufficient=(state.data.datos_insuficientes||[]).filter(m=>dateKey(m.fecha)===state.date)
+ const insufficient=(state.calendar.unratedByDay.get(state.date)||[])
   .filter(m=>[m.local,m.visita,m.liga].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query));
  $('#unratedCount').textContent=`${insufficient.length} encuentros`;
  $('#unratedItems').innerHTML=insufficient.map(x=>`<div class="unrated-item"><b>${esc(x.local)} — ${esc(x.visita)}</b><small>${esc(x.liga)} · ${esc(x.motivo)} (${esc(x.detalle)})</small></div>`).join('')||'<p>No hay encuentros sin pronóstico registrados para este día.</p>';
@@ -144,7 +173,12 @@ $('#days').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-da
 $('#dayPrev').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>0){state.date=dates()[i-1];render();}});
 $('#dayNext').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>=0&&i<dates().length-1){state.date=dates()[i+1];render();}});
 $('#filterPills').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-filter]');if(!btn)return;state.filter=btn.dataset.filter;render();});
-$('#search').addEventListener('input',(ev)=>{state.query=ev.target.value;render();});
+let searchTimer;
+$('#search').addEventListener('input',(ev)=>{
+ state.query=ev.target.value;
+ clearTimeout(searchTimer);
+ searchTimer=setTimeout(render,120);
+});
 $('#aboutBtn').addEventListener('click',()=>$('#aboutDialog').showModal());
 $('#closeDialog').addEventListener('click',()=>$('#aboutDialog').close());
 $('#aboutDialog').addEventListener('click',(ev)=>{if(ev.target.id==='aboutDialog')ev.target.close();});
