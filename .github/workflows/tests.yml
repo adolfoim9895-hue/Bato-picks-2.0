@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Instalar generador de Excel
+        run: python -m pip install "XlsxWriter>=3.2,<4"
       - name: Probar sin conexión ni API keys
         run: python -m unittest discover -s tests -v
       - name: Validar JavaScript y datos iniciales
