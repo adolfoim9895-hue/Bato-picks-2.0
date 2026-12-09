@@ -71,7 +71,7 @@ def export(source=None, dest=None):
     sheet.set_column('Y:Z',29)
     sheet.set_column('AA:AA',48)
     summary=wb.add_worksheet('Resumen')
-    summary.write(0,0,'Bato Picks 2.3 — historial de pronósticos y cuotas prepartido',title)
+    summary.write(0,0,'Bato Picks 2.4.5 — historial de pronósticos y cuotas prepartido',title)
     summary.set_column('A:A',36)
     summary.set_column('B:B',24)
     stats = {'Total registrados':len(history.get('partidos',[])),
@@ -86,7 +86,7 @@ def export(source=None, dest=None):
     summary.write(11,0,'ND significa que el proveedor no confirmó el dato. No equivale a cero tarjetas o goles.')
     summary.write(13,0,'Cuotas 1X2: se guardan solo si estuvieron disponibles antes del inicio. No modifican las probabilidades.')
     summary.write(14,0,'Las cuotas son una observación prepartido, NO necesariamente cuotas de cierre.')
-    summary.write(15,0,'Origen: Football-Data.co.uk. Comprueba licencias antes de redistribuir o monetizar.')
+    summary.write(15,0,'Origen según cada fila: Football-Data.co.uk o The Odds API. Verifica las licencias antes de redistribuir.')
     summary.set_row(11,40)
     wb.close()
     return target

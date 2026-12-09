@@ -17,6 +17,7 @@ from backtest import evaluate, label_prediction
 from research import investigate
 from history import reconcile
 from odds import enrich as enrich_odds
+from odds_fallback import enrich as enrich_odds_fallback
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT/'data'/'predictions.json'
@@ -116,8 +117,28 @@ def update(now=None, client=None):
     # La investigación web NO sube ni baja la confianza ESTADÍSTICA.
     # El estado de bajas y rotaciones se comunica por separado.
     candidates.sort(key=lambda x:(x['fecha'],-x['prob_modelo']))
-    # Añadir cuotas 1X2 observadas antes del encuentro. NO entran al motor estadístico.
+    # Reutilizar cuotas ya congeladas antes del inicio: ahorra créditos y evita
+    # cambiar el precio histórico del pronóstico durante su vida útil.
+    try:
+        frozen=json.loads(OUTPUT.with_name('historial.json').read_text(encoding='utf-8'))
+        saved={str(r.get('id')):(r.get('fecha'),r.get('cuotas')) for r in frozen.get('partidos',[]) if r.get('cuotas')}
+        for p in candidates:
+            if str(p.get('id')) in saved and saved[str(p['id'])][0] == p.get('fecha'):
+                p['cuotas']=saved[str(p['id'])][1]
+    except (OSError,ValueError,TypeError,AttributeError):
+        pass
+    # 1. Fuente tradicional, gratuita. Nunca usar cuotas para la predicción.
     odds_coverage = enrich_odds(candidates, now=now, loader=(lambda:([], None)) if client is not None else None)
+    # 2. Respaldo opcional The Odds API para cuotas aún ausentes.
+    # Ahorro de créditos: máximo 4 ligas/ejecución y sólo próximos 48h,
+    # ambos valores configurables mediante variables de GitHub Actions.
+    extra_coverage = enrich_odds_fallback(
+        candidates, now=now,
+        key=os.getenv('ODDS_API_KEY','').strip() if client is None else '',
+        max_leagues=os.getenv('MAX_ODDS_API_LEAGUES','4'),
+        horizon_hours=os.getenv('ODDS_LOOKAHEAD_HOURS','48'))
+    odds_coverage['respaldo'] = extra_coverage
+    odds_coverage['total_con_cuotas'] = sum(bool(p.get('cuotas')) for p in candidates)
     data['partidos']=candidates
     data['cobertura']={'ligas_con_datos':groups_with_data,'partidos_programados':all_scheduled,
                        'candidatos_locales':len(candidates),'cuotas_1x2':odds_coverage,'consultas_http':http.calls,
