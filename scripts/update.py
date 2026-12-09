@@ -16,6 +16,7 @@ from providers import HttpClient, football_data, openligadb, sportsdb, FD_CODES
 from backtest import evaluate, label_prediction
 from research import investigate
 from history import reconcile
+from odds import enrich as enrich_odds
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT/'data'/'predictions.json'
@@ -115,6 +116,8 @@ def update(now=None, client=None):
     # La investigación web NO sube ni baja la confianza ESTADÍSTICA.
     # El estado de bajas y rotaciones se comunica por separado.
     candidates.sort(key=lambda x:(x['fecha'],-x['prob_modelo']))
+    # Añadir cuotas 1X2 observadas antes del encuentro. NO entran al motor estadístico.
+    data['cobertura']['cuotas_1x2'] = enrich_odds(candidates, now=now, loader=(lambda:([], None)) if client is not None else None)
     data['partidos']=candidates
     data['cobertura']={'ligas_con_datos':groups_with_data,'partidos_programados':all_scheduled,
                        'candidatos_locales':len(candidates),'consultas_http':http.calls,

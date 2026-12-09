@@ -27,7 +27,9 @@ def export(source=None, dest=None):
                'Pronóstico','Prob. local (%)','Prob. empate (%)','Prob. visita (%)',
                'Confianza estadística','Marcador esperado','Medio tiempo','Marcador final',
                'Minutos de goles','Minutos tarjetas rojas','¿Ganó el local?','Evaluación',
-               'Fecha de primera publicación','Última actualización','Proveedor','ID del partido']
+               'Fecha de primera publicación','Última actualización','Proveedor','ID del partido',
+               'Cuota local (1)','Cuota empate (X)','Cuota visitante (2)',
+               'Casa / referencia de cuota','Fecha consulta cuota (UTC)','Fuente de cuota']
     title = wb.add_format({'bold': True,'font_color':'white','bg_color':'#123047','align':'center','valign':'vcenter','text_wrap':True})
     regular = wb.add_format({'valign':'top'})
     wrapped = wb.add_format({'valign':'top','text_wrap':True})
@@ -38,13 +40,17 @@ def export(source=None, dest=None):
     for i,row in enumerate(history.get('partidos',[]),1):
         dt = datetime.fromisoformat(row['fecha'].replace('Z','+00:00')).astimezone(ZoneInfo('America/Tijuana'))
         h = row.get('probabilidades') or {}
+        odd=row.get('cuotas') or {}
         record = [row.get('liga'),dt.strftime('%Y-%m-%d'),dt.strftime('%H:%M'),row.get('local'),row.get('visita'),
                   'Victoria local',h.get('local'),h.get('empate'),h.get('visita'),row.get('confianza'),row.get('marcador_estimado'),
                   row.get('medio_tiempo') or 'No disponible',row.get('resultado_final') or 'Pendiente',
                   events(row.get('goles')),events(row.get('rojas')),
                   'Sí' if row.get('acierto') is True else 'No' if row.get('acierto') is False else 'Pendiente',
                   row.get('estado','PENDIENTE'),row.get('primera_publicacion',''),row.get('actualizacion_resultado') or '',
-                  row.get('fuente',''),row.get('id')]
+                  row.get('fuente',''),row.get('id'),
+                  odd.get('local'),odd.get('empate'),odd.get('visita'),
+                  odd.get('casa') or 'No disponible',odd.get('capturada') or 'No disponible',
+                  odd.get('url') or 'No disponible']
         for c,val in enumerate(record):
             fmt = yes if c==16 and val=='ACERTADO' else no if c==16 and val=='FALLADO' else wrapped if c in (3,4,13,14) else regular
             if val is None:val='No disponible'
@@ -61,8 +67,11 @@ def export(source=None, dest=None):
     sheet.set_column('P:Q',17)
     sheet.set_column('R:S',27)
     sheet.set_column('T:U',24)
+    sheet.set_column('V:X',18,wb.add_format({'num_format':'0.00'}))
+    sheet.set_column('Y:Z',29)
+    sheet.set_column('AA:AA',48)
     summary=wb.add_worksheet('Resumen')
-    summary.write(0,0,'Bato Picks 2.2 — historial de pronósticos',title)
+    summary.write(0,0,'Bato Picks 2.3 — historial de pronósticos y cuotas prepartido',title)
     summary.set_column('A:A',36)
     summary.set_column('B:B',24)
     stats = {'Total registrados':len(history.get('partidos',[])),
@@ -75,6 +84,9 @@ def export(source=None, dest=None):
     summary.write(8,0,'Porcentaje de aciertos entre resueltos')
     summary.write_formula(8,1,'=IFERROR(B4/(B4+B5),0)',wb.add_format({'num_format':'0.0%'}))
     summary.write(11,0,'ND significa que el proveedor no confirmó el dato. No equivale a cero tarjetas o goles.')
+    summary.write(13,0,'Cuotas 1X2: se guardan solo si estuvieron disponibles antes del inicio. No modifican las probabilidades.')
+    summary.write(14,0,'Las cuotas son una observación prepartido, NO necesariamente cuotas de cierre.')
+    summary.write(15,0,'Origen: Football-Data.co.uk. Comprueba licencias antes de redistribuir o monetizar.')
     summary.set_row(11,40)
     wb.close()
     return target

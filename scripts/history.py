@@ -98,7 +98,7 @@ def snapshot(p, now):
         'local': p['local'], 'visita': p['visita'], 'probabilidades': p['probabilidades'],
         'prob_modelo': p.get('prob_modelo'), 'confianza': p.get('confianza','media'),
         'marcador_estimado': p.get('marcador'), 'primera_publicacion': now.isoformat(),
-        'estado': 'PENDIENTE', 'acierto': None, 'medio_tiempo': None,
+        'cuotas': p.get('cuotas'), 'estado': 'PENDIENTE', 'acierto': None, 'medio_tiempo': None,
         'resultado_final': None, 'goles': None, 'rojas': None,
         'fuente': (p.get('fuentes') or [{}])[0].get('nombre',''), 'actualizacion_resultado': None
     }
@@ -116,6 +116,17 @@ def reconcile(_unused, candidates, sources, client, token='', now=None, output=N
             except (TypeError, ValueError): continue
             if kickoff <= now: continue  # never create a retrospective pick
             by_id[pid] = snapshot(p, now)
+            changed = True
+    # Fill a missing price only from another observation made BEFORE kickoff;
+    # once saved, prices and their observation time are immutable.
+    for p in candidates:
+        r = by_id.get(str(p['id']))
+        if r is None or r.get('cuotas') or not p.get('cuotas'):
+            continue
+        try: kickoff = datetime.fromisoformat(r['fecha'].replace('Z','+00:00'))
+        except (TypeError, ValueError): continue
+        if now < kickoff:
+            r['cuotas'] = p['cuotas']
             changed = True
     matches = {}
     for items in sources.values():

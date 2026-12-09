@@ -22,6 +22,14 @@ def verify(path):
         assert all(isinstance(x,int) and 0<=x<=100 for x in vals.values())
         assert sum(vals.values())==100
         assert 0<=float(m['prob_modelo'])<=1
+        cuotas=m.get('cuotas')
+        if cuotas is not None:
+            assert isinstance(cuotas,dict) and cuotas.get('casa') and cuotas.get('fuente')=='Football-Data.co.uk'
+            assert all(type(cuotas.get(k)) is float and 1 < cuotas[k] <= 1000 for k in ('local','empate','visita'))
+            assert cuotas.get('url','').startswith('https://')
+            captured=datetime.fromisoformat(cuotas['capturada'].replace('Z','+00:00'))
+            kickoff=datetime.fromisoformat(m['fecha'].replace('Z','+00:00'))
+            assert captured.tzinfo and kickoff.tzinfo and captured < kickoff, 'Cuota posterior al inicio no permitida'
         assert 0.0 < m['goles_esperados']['local'] <= 4.3
         assert 0.0 < m['goles_esperados']['visita'] <= 3.5
         for v in m['goles_probabilidades'].values():
