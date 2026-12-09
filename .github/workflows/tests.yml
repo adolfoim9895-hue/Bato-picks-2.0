@@ -20,5 +20,6 @@ jobs:
       - name: Validar JavaScript y datos iniciales
         run: |
           node --check app.js
+          node tests/test_calendar_render.js app.js
           node --check sw.js
           python scripts/validate_data.py
