@@ -1,3 +1,15 @@
+# Parche Bato Picks 2.4.6 — cobertura de cuotas
+
+Este paquete corrige la validación para permitir cuotas de **The Odds API** amplía la ventana prepartido de 48 a 72 horas y mejora las coincidencias de nombres de equipos alemanes (Magdeburg, Nürnberg, Schalke y Arminia Bielefeld). Conserva la limitación de hasta 4 ligas por ejecución, la fuente existente y el historial intacto.
+
+**PASO IMPRESCINDIBLE:** en GitHub > Settings > Secrets and variables > Actions > Repository secrets, verifica que exista un secreto llamado exactamente `ODDS_API_KEY`. No compartas su valor.
+
+Si ya creaste una variable `ODDS_LOOKAHEAD_HOURS` en Actions > Variables, cámbiala a `72` o elimínala para tomar el nuevo valor predeterminado. Una variable explícita de `48` anula el cambio.
+
+No se garantizan cuotas para todos los partidos. Para diagnóstico: abre `data/predictions.json` tras una publicación y busca `cobertura > cuotas_1x2 > respaldo`, donde `aviso`, `ligas_consultadas` y `con_cuotas` indican si se invocó el respaldo. No copies ni compartas claves.
+
+Tras subir los archivos conservando sus rutas, ejecuta el workflow manualmente y verifica que termine en verde. Evita subir `data/historial.json` desde un ZIP anterior; no está en este paquete.
+
 # Bato Picks 2.4.5 — Cuotas 1X2 con fuente de respaldo
 
 Actualización desde **2.4.4**. Mantiene los siete días, filtro múltiple por marcador, probabilidades, historial y Excel.
@@ -16,9 +28,9 @@ Si no configuras `ODDS_API_KEY`, seguirá funcionando Football-Data.co.uk sin cu
 ## Control de consumo gratuito
 
 - Consulta solo una región (`eu`) y un mercado (`h2h`, 1X2) por liga, con coste habitual de un crédito por petición de liga cuando hay cuotas.
-- Por defecto hasta **4 ligas por ejecución** y solo partidos que inician dentro de **48 horas**.
+- Por defecto hasta **4 ligas por ejecución** y solo partidos que inician dentro de **72 horas**.
 - Dos actualizaciones diarias x cuatro ligas x 30 días = hasta 240 peticiones mensuales; cuentas con 500 créditos gratis al mes según proveedor, y las ejecuciones manuales también consumen.
-- Variables opcionales de GitHub Actions: `MAX_ODDS_API_LEAGUES=4` (0–10), `ODDS_LOOKAHEAD_HOURS=48` (1–168).
+- Variables opcionales de GitHub Actions: `MAX_ODDS_API_LEAGUES=4` (0–10), `ODDS_LOOKAHEAD_HOURS=72` (1–168).
 - Se reutilizan las cuotas congeladas ya almacenadas; no se cobran peticiones repetidas para encuentros que ya tienen cuota.
 - Solo se combinan resultados de un mismo partido y una misma casa; si falta identificación confiable o alguna de las tres cuotas, se muestra «No disponible».
 - El proveedor gratuito NO entrega cuotas históricas pasadas. Se guarda automáticamente la primera observación prepartido con proveedor, casa y fecha.
