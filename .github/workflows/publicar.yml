@@ -1,4 +1,4 @@
-name: Actualizar Bato Picks 2.4.2 y publicar
+name: Actualizar Bato Picks 2.4.5 y publicar
 
 on:
   workflow_dispatch:
@@ -47,13 +47,16 @@ jobs:
       - name: Consultar fuentes y modelar partidos
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MAX_ODDS_API_LEAGUES: ${{ vars.MAX_ODDS_API_LEAGUES || '4' }}
+          ODDS_LOOKAHEAD_HOURS: ${{ vars.ODDS_LOOKAHEAD_HOURS || '48' }}
           THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           APP_TIMEZONE: ${{ vars.APP_TIMEZONE || 'America/Tijuana' }}
           MAX_WEB_SEARCHES: ${{ vars.MAX_WEB_SEARCHES || '0' }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6.2-sol' }}
           FD_COMPETITIONS: ${{ vars.FD_COMPETITIONS || 'PL,PD,BL1,SA,FL1,DED,PPL,BSA,ELC' }}
-          RADAR_USER_AGENT: RadarLocalBatoPicks/2.4.2 (+https://github.com)
+          RADAR_USER_AGENT: RadarLocalBatoPicks/2.4.5 (+https://github.com)
         run: python scripts/update.py
       - name: Crear Excel del historial
         run: python scripts/export_history.py
@@ -74,7 +77,7 @@ jobs:
           cp index.html styles.css app.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png _site/
           cp data/predictions.json data/historial.json data/historial.xlsx _site/data/
           touch _site/.nojekyll
-          if grep -R -E '(sk-proj-|APISPORTS_KEY|FOOTBALL_DATA_TOKEN|OPENAI_API_KEY)' _site/data _site/app.js; then
+          if grep -R -E '(sk-proj-|APISPORTS_KEY|FOOTBALL_DATA_TOKEN|OPENAI_API_KEY|ODDS_API_KEY)' _site/data _site/app.js; then
             echo 'ERROR: posible clave o nombre de secreto en la publicación'; exit 1
           fi
       - uses: actions/configure-pages@v5
