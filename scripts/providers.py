@@ -115,6 +115,7 @@ def football_data(client: HttpClient, token, codes=None):
                     'fd:'+str(a.get('id')) if a.get('id') else '', a.get('name'),
                     score.get('home'), score.get('away'), 'football-data.org', url)
                 if m:
+                    m['event_detail'] = {'score':x.get('score'), 'goals':x.get('goals'), 'bookings':x.get('bookings')}
                     m['league']['logo'] = comp.get('emblem')
                     m['teams']['home']['logo'] = h.get('crest')
                     m['teams']['away']['logo'] = a.get('crest')
@@ -148,7 +149,9 @@ def openligadb(client: HttpClient, year, slugs=None):
                     'ol:'+str(home.get('teamId')) if home.get('teamId') else '', home.get('teamName'),
                     'ol:'+str(away.get('teamId')) if away.get('teamId') else '', away.get('teamName'),
                     final.get('pointsTeam1'), final.get('pointsTeam2'), 'OpenLigaDB', url)
-                if m: matches.append(m)
+                if m:
+                    m['event_detail'] = {'matchResults':x.get('matchResults'), 'goals':x.get('goals')}
+                    matches.append(m)
             if not matches: raise ProviderError('No hay partidos utilizables')
             results['ol:'+slug] = matches
         except (ProviderError, TypeError) as ex:

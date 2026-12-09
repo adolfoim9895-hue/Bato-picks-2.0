@@ -15,6 +15,7 @@ from model import analyze_fixture, date_of
 from providers import HttpClient, football_data, openligadb, sportsdb, FD_CODES
 from backtest import evaluate, label_prediction
 from research import investigate
+from history import reconcile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT/'data'/'predictions.json'
@@ -144,6 +145,9 @@ def update(now=None, client=None):
                         data['estado']='degradado'
                         data['mensaje']='SIN DATOS NUEVOS: se muestra la última caché disponible; verifica horarios y noticias.'
             except (OSError,ValueError,TypeError,KeyError): pass
+    # Congelar cada pronóstico ANTES del inicio; actualizar aciertos sin recalcular probabilidades históricas.
+    history = reconcile(None, candidates, sources, http, os.getenv('FOOTBALL_DATA_TOKEN','').strip(), now=now, output=OUTPUT.with_name('historial.json'))
+    data['cobertura']['historico_acumulado'] = len(history['partidos'])
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     OUTPUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     if data['estado'] in {'ok','sin_candidatos'}:
