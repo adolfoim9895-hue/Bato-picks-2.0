@@ -156,7 +156,7 @@ function matchMarkup(m) {
  const odd=m.cuotas||{};
  const hasOdds=[odd.local,odd.empate,odd.visita].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>1);
  const oddStr=(v)=>Number(v).toFixed(2);
- const oddHtml=hasOdds ? `<section class="odds-section" aria-label="Cuotas prepartido 1X2"><div class="odds-heading">Cuotas prepartido (1X2) · ${esc(odd.casa||'Fuente no especificada')}</div><div class="odds-columns"><span>Local <b>${esc(oddStr(odd.local))}</b></span><span>Empate <b>${esc(oddStr(odd.empate))}</b></span><span>Visita <b>${esc(oddStr(odd.visita))}</b></span></div><small>Football-Data.co.uk · consulta ${esc(odd.capturada?new Date(odd.capturada).toLocaleString('es-MX',{timeZone:TZ}):'no indicada')} (Tijuana). No es necesariamente cuota de cierre.</small></section>` : `<div class="odds-missing">Cuotas prepartido: No disponibles para este encuentro.</div>`;
+ const oddHtml=hasOdds ? `<section class="odds-section" aria-label="Cuotas prepartido 1X2"><div class="odds-heading">Cuotas prepartido (1X2) · ${esc(odd.casa||'Fuente no especificada')}</div><div class="odds-columns"><span>Local <b>${esc(oddStr(odd.local))}</b></span><span>Empate <b>${esc(oddStr(odd.empate))}</b></span><span>Visita <b>${esc(oddStr(odd.visita))}</b></span></div><small>${esc(odd.fuente||'Proveedor de cuotas')} · consulta ${esc(odd.capturada?new Date(odd.capturada).toLocaleString('es-MX',{timeZone:TZ}):'no indicada')} (Tijuana). No es necesariamente cuota de cierre.</small></section>` : `<div class="odds-missing">Cuotas prepartido: No disponibles para este encuentro.</div>`;
  const isFav=state.favorites.has(String(m.id));
  const lg=imageSrc(m.liga_logo)?`<img class="league-logo" src="${esc(m.liga_logo)}" alt="">`:'';
  const hrec=((m.forma||m.form)?.local||[]).slice(0,5);

@@ -1,59 +1,36 @@
-# Radar Local / Bato Picks 2.4.2 · Repositorio actualizado
+# Bato Picks 2.4.5 — Cuotas 1X2 con fuente de respaldo
 
-Aplicación web progresiva (PWA) para Android y GitHub Pages que busca **favoritos locales** de los próximos siete días disponibles en las API; muestra cuotas 1X2 solo como referencia y sin dependencias de API-Football.
+Actualización desde **2.4.4**. Mantiene los siete días, filtro múltiple por marcador, probabilidades, historial y Excel.
 
-**Nota:** este ZIP es una actualización desde Bato Picks 2.4 (incluye el rendimiento optimizado de 2.4.1), no un repositorio nuevo. No contiene el historial ni predicciones ficticias.
+## Actualizar desde tu Samsung
 
-## Instalación en tu repositorio actual
+1. Descomprime `Bato_Picks_2_4_5_respaldo_cuotas.zip` y sube todos sus archivos conservando carpetas y nombres en el repositorio actual `Bato-picks-2.0`.
+2. **No borres ni reemplaces `data/historial.json`.** El parche no lo contiene.
+3. Obtén una clave gratuita en https://the-odds-api.com/ .
+4. GitHub → Settings → Secrets and variables → Actions → New repository secret. Nombre exacto `ODDS_API_KEY`, valor: tu clave (privada).
+5. Si ya subiste el parche antes de guardar la clave, entra a Actions y ejecuta `Actualizar Bato Picks 2.4.5 y publicar` con Run workflow.
+6. Revisa que termine en verde y abre la web con Chrome (incógnito si la versión anterior está en caché).
 
-1. Descomprime `Bato_Picks_2_4_2_semana_movil.zip`.
-2. En GitHub, repositorio `Bato-picks-2.0`, sube los archivos con las mismas rutas que aparecen en el ZIP: `app.js`, `index.html`, `sw.js`, `scripts/update.py`, `.github/workflows/publicar.yml`, `tests/test_all_home_favorites.py` y este `README.md`. El archivo `tests/test_calendar_render.js` es una prueba opcional para Node.js.
-3. **NO borres ni reemplaces `data/historial.json`** y no necesitas subir de nuevo la 2.2 ni la 2.3.
-4. GitHub Actions se ejecutará con los cambios. Verifica que el flujo `Actualizar Bato Picks 2.4.2 y publicar` esté verde.
-5. Abre Bato Picks en Chrome; si utilizas una instalación PWA, ciérrala y vuelve a abrirla para recibir la versión de interfaz nueva.
+Si no configuras `ODDS_API_KEY`, seguirá funcionando Football-Data.co.uk sin cuotas adicionales.
 
-## Qué cambia
+## Control de consumo gratuito
 
-- En lugar de mostrar partidos hasta final de temporada, muestra los de hoy más seis días en horario de Tijuana.
-- Avanza la ventana diariamente y la próxima ejecución de GitHub Actions incorpora la fecha nueva.
-- Solo se recomienda un partido cuando **la victoria local es el resultado más probable**; no se restaura el 60% mínimo.
-- Mantiene cuotas 1X2, historial de aciertos/fallos y archivo Excel descargable.
-- El programa puede descargar datos de temporadas completas para el cálculo histórico, pero **solo modela y publica la semana activa**, reduciendo el peso de la interfaz.
-- No se borran los pronósticos que ya quedaron guardados, incluso aquellos de fechas muy lejanas que se registraron con la versión 2.4.
+- Consulta solo una región (`eu`) y un mercado (`h2h`, 1X2) por liga, con coste habitual de un crédito por petición de liga cuando hay cuotas.
+- Por defecto hasta **4 ligas por ejecución** y solo partidos que inician dentro de **48 horas**.
+- Dos actualizaciones diarias x cuatro ligas x 30 días = hasta 240 peticiones mensuales; cuentas con 500 créditos gratis al mes según proveedor, y las ejecuciones manuales también consumen.
+- Variables opcionales de GitHub Actions: `MAX_ODDS_API_LEAGUES=4` (0–10), `ODDS_LOOKAHEAD_HOURS=48` (1–168).
+- Se reutilizan las cuotas congeladas ya almacenadas; no se cobran peticiones repetidas para encuentros que ya tienen cuota.
+- Solo se combinan resultados de un mismo partido y una misma casa; si falta identificación confiable o alguna de las tres cuotas, se muestra «No disponible».
+- El proveedor gratuito NO entrega cuotas históricas pasadas. Se guarda automáticamente la primera observación prepartido con proveedor, casa y fecha.
+- Las cuotas NO alteran las probabilidades del modelo. Comprueba por separado suspendidos/reanudados y la licencia del proveedor antes de monetizar o redistribuir.
 
-## Proveedores y costos
+## Archivos modificados
 
-| Proveedor | Clave requerida | Función | Estado |
-|---|---|---|---|
-| [football-data.org](https://www.football-data.org/pricing) | `FOOTBALL_DATA_TOKEN`, gratuita | Calendarios y resultados de competiciones admitidas | Recomendado |
-| [OpenLigaDB](https://api.openligadb.de/index.html) | Ninguna | Bundesliga y segunda división alemana; histórico para validación | Gratuito; se utiliza de respaldo o como fuente principal de Bundesliga |
-| [TheSportsDB](https://www.thesportsdb.com/) | `THESPORTSDB_KEY`, individual | Respaldo adicional opcional | Desactivado sin clave individual |
-| [OpenAI Responses Web Search](https://developers.openai.com/api/docs/guides/tools-web-search) | `OPENAI_API_KEY` | Investigación contextual opcional de noticias | **Desactivado por defecto: US$0** |
+`scripts/odds_fallback.py`, `scripts/update.py`, `scripts/export_history.py`, `app.js`, `sw.js`, `.github/workflows/publicar.yml`, `.env.example`, `tests/test_odds_fallback.py`, `README.md`.
 
-La suscripción a ChatGPT **no incluye** créditos de API. Nunca pongas claves en HTML, JavaScript público ni JSON. El backend del proyecto es GitHub Actions, que publica únicamente ficheros estáticos; no existe servidor de consultas en vivo en GitHub Pages. La cobertura de ligas depende de cada API y su plan.
+No publiques tu clave en mensajes, capturas ni JavaScript.
 
-## Configuración SIN editar archivos
-
-En **Settings → Secrets and variables → Actions** configura lo siguiente únicamente si lo necesitas:
-
-**Secrets** (valores privados):
-
-| Nombre | Para qué | Requerido |
-|---|---|---|
-| `FOOTBALL_DATA_TOKEN` | Calendarios/estadísticas adicionales | No, pero recomendado |
-| `OPENAI_API_KEY` | Búsqueda web con IA opcional | No |
-| `THESPORTSDB_KEY` | Proveedor adicional opcional | No |
-
-**Variables** (valores públicos del repositorio):
-
-| Nombre | Valor por defecto | Para qué |
-|---|---|---|
-| `MAX_WEB_SEARCHES` | `0` | **0 = sin costos**. Para investigar hasta 5 partidos por ejecución, define `5` y agrega la clave OpenAI |
-| `APP_TIMEZONE` | `America/Tijuana` | Huso horario del calendario |
-| `FD_COMPETITIONS` | `PL,PD,BL1,SA,FL1,DED,PPL,BSA,ELC` | Competiciones solicitadas a football-data.org |
-| `OPENAI_MODEL` | `gpt-6.2-sol` | Modelo de la investigación web, si está habilitada |
-
-La actualización programada ocurre aproximadamente dos veces al día, con demoras posibles por GitHub Actions. Los partidos **no** se actualizan en tiempo real. La app no usa API-Football ni su clave de acceso, aunque la hayas tenido antes.
+---
 
 ## Cómo se calcula la confianza estadística
 
