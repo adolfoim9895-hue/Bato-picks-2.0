@@ -32,7 +32,7 @@ URL_BASE = 'https://api.the-odds-api.com/v4/sports/'
 # La API cobra por liga/mercado/región. Con 2 actualizaciones/día, 4 ligas
 # por ejecución son ~240 créditos en 30 días si los cobra todos.
 DEFAULT_MAX_LEAGUES = 4
-DEFAULT_HORIZON_HOURS = 48
+DEFAULT_HORIZON_HOURS = 72
 MAX_BYTES = 2_500_000
 CACHE_DIR = Path(__file__).resolve().parents[1] / '.cache' / 'the_odds_api'
 CACHE_TTL = timedelta(hours=6)

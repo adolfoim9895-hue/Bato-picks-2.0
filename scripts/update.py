@@ -130,13 +130,13 @@ def update(now=None, client=None):
     # 1. Fuente tradicional, gratuita. Nunca usar cuotas para la predicción.
     odds_coverage = enrich_odds(candidates, now=now, loader=(lambda:([], None)) if client is not None else None)
     # 2. Respaldo opcional The Odds API para cuotas aún ausentes.
-    # Ahorro de créditos: máximo 4 ligas/ejecución y sólo próximos 48h,
+    # Ahorro de créditos: máximo 4 ligas/ejecución y sólo próximos 72h,
     # ambos valores configurables mediante variables de GitHub Actions.
     extra_coverage = enrich_odds_fallback(
         candidates, now=now,
         key=os.getenv('ODDS_API_KEY','').strip() if client is None else '',
         max_leagues=os.getenv('MAX_ODDS_API_LEAGUES','4'),
-        horizon_hours=os.getenv('ODDS_LOOKAHEAD_HOURS','48'))
+        horizon_hours=os.getenv('ODDS_LOOKAHEAD_HOURS','72'))
     odds_coverage['respaldo'] = extra_coverage
     odds_coverage['total_con_cuotas'] = sum(bool(p.get('cuotas')) for p in candidates)
     data['partidos']=candidates

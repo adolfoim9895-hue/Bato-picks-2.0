@@ -24,7 +24,7 @@ def verify(path):
         assert 0<=float(m['prob_modelo'])<=1
         cuotas=m.get('cuotas')
         if cuotas is not None:
-            assert isinstance(cuotas,dict) and cuotas.get('casa') and cuotas.get('fuente')=='Football-Data.co.uk'
+            assert isinstance(cuotas,dict) and cuotas.get('casa') and cuotas.get('fuente') in {'Football-Data.co.uk','The Odds API'}, 'Proveedor de cuotas no autorizado'
             assert all(type(cuotas.get(k)) is float and 1 < cuotas[k] <= 1000 for k in ('local','empate','visita'))
             assert cuotas.get('url','').startswith('https://')
             captured=datetime.fromisoformat(cuotas['capturada'].replace('Z','+00:00'))
