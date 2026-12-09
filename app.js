@@ -3,7 +3,7 @@
 'use strict';
 const $ = (sel) => document.querySelector(sel);
 const TZ = 'America/Tijuana';
-const state = {data:null, calendar:null, drawnDate:null, date:null, filter:'todos', query:'', scoreFilter:'', scoreQuery:'', favorites:new Set()};
+const state = {data:null, calendar:null, drawnDate:null, date:null, filter:'todos', query:'', selectedScores:new Set(), scoreMenuOpen:false, favorites:new Set()};
 try { state.favorites = new Set(JSON.parse(localStorage.getItem('radar_local_favoritos') || '[]')); } catch {}
 
 const fmt = new Intl.DateTimeFormat('es-MX', {timeZone:TZ, weekday:'short', day:'numeric', month:'short'});
@@ -31,14 +31,9 @@ const normalizeScore = (value) => {
   const m=/^(\d{1,2})-(\d{1,2})$/.exec(text);
   return m?`${Number(m[1])}-${Number(m[2])}`:'';
 };
-const scoreMatches = (score) => {
-  const typed=state.scoreQuery.trim();
-  if(!typed)return !state.scoreFilter||score===state.scoreFilter;
-  const exact=normalizeScore(typed);
-  if(exact)return score===exact;
-  const partial=typed.replace(/\s+/g,'').replace(/[–—:]/g,'-');
-  return /^\d{1,2}-?$/.test(partial) && score.startsWith(partial);
-};
+// Sin marcadores seleccionados se muestran todos; varios seleccionados se
+// combinan con OR, y el buscador de equipos/ligas se combina con AND.
+const scoreMatches = (score) => state.selectedScores.size===0 || state.selectedScores.has(score);
 const addDays = (date, delta) => {
   const dt = new Date(`${date}T12:00:00Z`); dt.setUTCDate(dt.getUTCDate()+delta); return dt.toISOString().slice(0,10);
 };
@@ -117,11 +112,16 @@ function render() {
  // cumplan un filtro adicional de confianza o la búsqueda de equipo.
  const scoreCounts=state.calendar.scoresByDay.get(state.date)||new Map();
  const scoreItems=[...scoreCounts].sort((a,b)=>b[1]-a[1] || Number(a[0].split('-')[0])-Number(b[0].split('-')[0]) || Number(a[0].split('-')[1])-Number(b[0].split('-')[1]));
- const typedScore=normalizeScore(state.scoreQuery);
- const activeScore=state.scoreQuery.trim()?typedScore:state.scoreFilter;
- $('#scoreSummary').textContent=`${scoreItems.length} marcadores distintos`;
- $('#scorePills').innerHTML=`<button type="button" class="score-pill ${!state.scoreFilter&&!state.scoreQuery.trim()?'active':''}" data-score="" aria-pressed="${!state.scoreFilter&&!state.scoreQuery.trim()}">Todos <small>${fixtureCount(state.date)}</small></button>` + scoreItems.map(([score,n])=>`<button type="button" class="score-pill ${activeScore===score?'active':''}" data-score="${esc(score)}" aria-pressed="${activeScore===score}">${esc(score)} <small>${n}</small></button>`).join('');
- $('#scoreHelp').textContent=state.scoreQuery.trim()&&!typedScore?'Escribe un marcador completo (por ejemplo 1-1 o 2 vs 0); también puedes buscar los que empiezan por 2-.':'Se filtra por el marcador final MÁS PROBABLE de cada partido, no por todos los resultados posibles.';
+ // La lista solo se ve al pulsar la flecha junto al buscador. Los checks
+ // indican selección múltiple y el número pequeño indica cuántos se eligieron.
+ $('#scoreMenu').hidden=!state.scoreMenuOpen;
+ $('#scoreToggle').setAttribute('aria-expanded',String(state.scoreMenuOpen));
+ $('#scoreToggle').classList.toggle('active',state.selectedScores.size>0||state.scoreMenuOpen);
+ $('#scoreToggle').setAttribute('aria-label',`Filtrar por marcador probable; ${state.selectedScores.size} seleccionados`);
+ $('#scoreIndicator').hidden=state.selectedScores.size===0;
+ $('#scoreIndicator').textContent=String(state.selectedScores.size);
+ $('#scoreClear').disabled=state.selectedScores.size===0;
+ $('#scoreOptions').innerHTML=scoreItems.length?scoreItems.map(([score,n])=>`<label class="score-option"><input type="checkbox" data-score="${esc(score)}" ${state.selectedScores.has(score)?'checked':''} /><b>${esc(score)}</b><small>${n} ${n===1?'partido':'partidos'}</small></label>`).join(''):'<p class="score-none">No hay marcadores pronosticados para este día.</p>';
  const query=state.query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
  const selected=(state.calendar.byDay.get(state.date)||[])
   .filter(m=>state.filter==='todos'||(state.filter==='favoritos'?state.favorites.has(String(m.id)):state.filter===m.confianza))
@@ -136,7 +136,7 @@ function render() {
  if(compromised || (state.data.errores_proveedores||[]).length)note.classList.add('warning');
  $('#fixtures').innerHTML=selected.map(matchMarkup).join('');
  $('#empty').classList.toggle('hidden',selected.length>0);
- $('#emptyText').textContent=state.data.estado==='sin_datos'?'No hay un proveedor de resultados conectado. OpenLigaDB es gratuito; configura football-data.org para ampliar ligas.':(state.scoreFilter||state.scoreQuery.trim())?'Ningún favorito local coincide con ese marcador y los demás filtros. Elige «Todos» en marcadores o prueba otra fecha.':'No hay favoritos locales según el modelo o los otros filtros para este día. Los partidos no favoritos y sin estadísticas se muestran abajo.';
+ $('#emptyText').textContent=state.data.estado==='sin_datos'?'No hay un proveedor de resultados conectado. OpenLigaDB es gratuito; configura football-data.org para ampliar ligas.':state.selectedScores.size?'Ningún favorito local coincide con los marcadores seleccionados y los demás filtros. Pulsa la flecha y selecciona «Limpiar», o prueba otra fecha.':'No hay favoritos locales según el modelo o los otros filtros para este día. Los partidos no favoritos y sin estadísticas se muestran abajo.';
  const insufficient=(state.calendar.unratedByDay.get(state.date)||[])
   .filter(m=>[m.local,m.visita,m.liga].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(query));
  $('#unratedCount').textContent=`${insufficient.length} encuentros`;
@@ -205,21 +205,29 @@ function matchMarkup(m) {
 // Al cambiar de día, mostrar TODOS los marcadores del nuevo día.
 function changeDay(day){
  if(!dates().includes(day)||day===state.date)return;
- state.date=day;state.scoreFilter='';state.scoreQuery='';$('#scoreSearch').value='';render();
+ state.date=day;state.selectedScores.clear();state.scoreMenuOpen=false;render();
 }
 $('#days').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-date]');if(btn)changeDay(btn.dataset.date);});
 $('#dayPrev').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>0)changeDay(dates()[i-1]);});
 $('#dayNext').addEventListener('click',()=>{const i=dates().indexOf(state.date);if(i>=0&&i<dates().length-1)changeDay(dates()[i+1]);});
 $('#filterPills').addEventListener('click',(ev)=>{const btn=ev.target.closest('[data-filter]');if(!btn)return;state.filter=btn.dataset.filter;render();});
-$('#scorePills').addEventListener('click',(ev)=>{
- const btn=ev.target.closest('[data-score]');if(!btn)return;
- state.scoreFilter=btn.dataset.score;
- state.scoreQuery='';$('#scoreSearch').value='';render();
+// Menú compacto desplegable con selección múltiple de marcadores.
+$('#scoreToggle').addEventListener('click',()=>{state.scoreMenuOpen=!state.scoreMenuOpen;render();});
+$('#scoreOptions').addEventListener('change',(ev)=>{
+ const check=ev.target.closest('input[data-score]');if(!check)return;
+ const score=normalizeScore(check.dataset.score);if(!score)return;
+ if(check.checked)state.selectedScores.add(score);else state.selectedScores.delete(score);
+ render();
 });
-let scoreTimer;
-$('#scoreSearch').addEventListener('input',(ev)=>{
- state.scoreQuery=ev.target.value;state.scoreFilter='';
- clearTimeout(scoreTimer);scoreTimer=setTimeout(render,120);
+$('#scoreClear').addEventListener('click',()=>{state.selectedScores.clear();render();});
+document.addEventListener('click',(ev)=>{
+ const wrap=$('#scoreFilterWrap');
+ if(state.scoreMenuOpen&&typeof wrap.contains==='function'&&!wrap.contains(ev.target)){
+  state.scoreMenuOpen=false;render();
+ }
+});
+document.addEventListener('keydown',(ev)=>{
+ if(ev.key==='Escape'&&state.scoreMenuOpen){state.scoreMenuOpen=false;render();$('#scoreToggle').focus();}
 });
 let searchTimer;
 $('#search').addEventListener('input',(ev)=>{

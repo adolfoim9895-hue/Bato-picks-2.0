@@ -41,13 +41,17 @@
         <button type="button" class="pill" data-filter="media">◈ Media</button>
         <button type="button" class="pill" data-filter="favoritos">♡ Favoritos</button>
       </div>
-      <label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Buscar equipo o liga..." aria-label="Buscar equipo o liga" /></label>
-    </div>
-    <div class="score-filter" aria-label="Filtrar partidos por marcador final más probable">
-      <div class="score-filter-title"><b>FILTRAR POR MARCADOR PROBABLE</b><span id="scoreSummary">—</span></div>
-      <label class="search score-search"><span aria-hidden="true">⌕</span><input id="scoreSearch" type="search" inputmode="text" autocomplete="off" placeholder="Buscar 1-1, 2-0, 3 vs 1..." aria-label="Buscar marcador final más probable" /></label>
-      <div class="score-pills" id="scorePills" role="group" aria-label="Marcadores probables del día"></div>
-      <p class="score-filter-help" id="scoreHelp">Selecciona un marcador para mostrar solo esos encuentros.</p>
+      <div class="search-actions" id="scoreFilterWrap">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Buscar equipo o liga..." aria-label="Buscar equipo o liga" /></label>
+        <button type="button" id="scoreToggle" class="score-toggle" aria-label="Filtrar por marcador probable" aria-expanded="false" aria-controls="scoreMenu" title="Filtrar por marcador probable">
+          <span class="chevron" aria-hidden="true">⌄</span><span id="scoreIndicator" class="score-indicator" hidden>0</span>
+        </button>
+        <div id="scoreMenu" class="score-menu" aria-label="Marcadores probables del día" hidden>
+          <div class="score-menu-header"><b>Marcadores del día</b><button type="button" id="scoreClear" class="score-clear">Limpiar</button></div>
+          <div class="score-options" id="scoreOptions" role="group" aria-label="Selecciona uno o varios marcadores"></div>
+          <p class="score-menu-help">Selecciona varios marcadores a la vez.</p>
+        </div>
+      </div>
     </div>
     <div class="source-note" id="sourceNote" role="status">Leyendo pronósticos...</div>
   </section>
@@ -70,7 +74,7 @@
   </section>
   <footer class="footer"><div><b>RADAR LOCAL</b> <span>· Modelo estadístico propio</span></div><p>Los porcentajes son estimaciones, no garantías. Las cuotas prepartido 1X2 se muestran como información externa y NO se usan para calcular probabilidades. La confianza estadística alta puede existir sin IA, pero NO significa que lesiones, alineaciones o rotaciones estén comprobadas. Verifica noticias y alineaciones antes del partido. Fuentes: <a href="https://www.football-data.org/" target="_blank" rel="noopener">football-data.org</a> y <a href="https://www.openligadb.de/en/terms-of-use" target="_blank" rel="noopener">OpenLigaDB (ODbL 1.0)</a>.</p><button type="button" id="aboutBtn" class="text-link">¿Cómo calcula las probabilidades? <span>↗</span></button></footer>
 </main>
-<dialog id="aboutDialog"><div class="dialog-inner"><div class="dialog-head"><h2>¿Cómo funciona Bato Picks 2.4.3?</h2><button type="button" id="closeDialog" aria-label="Cerrar">✕</button></div>
+<dialog id="aboutDialog"><div class="dialog-inner"><div class="dialog-head"><h2>¿Cómo funciona Bato Picks 2.4.4?</h2><button type="button" id="closeDialog" aria-label="Cerrar">✕</button></div>
 <p>El motor usa resultados anteriores al inicio, partidos en casa/fuera, fortaleza relativa de los rivales, Elo y distribución de Poisson. No emplea cuotas para el cálculo. Las cuotas 1X2, cuando están disponibles, proceden de Football-Data.co.uk. Compara predicciones pasadas con resultados posteriores mediante validación walk-forward.</p>
 <ul><li><b>Alta:</b> solo si hay suficientes encuentros pronosticados retrospectivamente, al menos 25 favoritos retrospectivos, frecuencia de victorias ≥70% y desviación media de calibración ≤10 puntos; no depende de la investigación web.</li><li><b>Media:</b> local con mayor probabilidad individual que empate y visitante, pero sin todos los requisitos de alta. No hay porcentaje mínimo de selección.</li><li><b>DATOS INSUFICIENTES:</b> sin partidos finalizados anteriores en esa liga para calcular una estimación. Cuando hay poca muestra, se muestra una advertencia.</li><li><b>Noticias:</b> información opcional con URL y fecha de consulta. Sin un modelo de impacto validado, las noticias no modifican arbitrariamente el porcentaje. Los riesgos y la falta de verificación se muestran en un apartado separado, incluso en los pronósticos estadísticamente altos.</li></ul>
 <p>Las probabilidades son estimaciones y no garantizan ganancias; un acierto retrospectivo no asegura el futuro.</p></div></dialog>
