@@ -44,14 +44,14 @@
       "confianza": "media",
       "marcador_estimado": "4-0",
       "primera_publicacion": "2026-12-09T03:22:40.021519+00:00",
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-0",
+      "resultado_final": "1-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null,
+      "actualizacion_resultado": "2026-12-10T15:00:29.227255+00:00",
       "cuotas": {
         "local": 1.65,
         "empate": 4.2,
@@ -61,7 +61,8 @@
         "fuente": "Football-Data.co.uk",
         "url": "https://www.football-data.co.uk/fixtures.csv",
         "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
-      }
+      },
+      "detalle_consultas": 1
     },
     {
       "id": "ol:87755",
@@ -31572,5 +31573,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-10T00:27:20.717674+00:00"
+  "actualizado": "2026-12-10T15:00:29.227255+00:00"
 }
