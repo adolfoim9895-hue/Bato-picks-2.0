@@ -84,8 +84,8 @@ def normalize_match(mid, when, status, league, country, h_id, h_name, a_id, a_na
         'source': source, 'source_url': source_url,
     }
 
-FD_CODES = ['PL','PD','BL1','SA','FL1','DED','PPL','BSA','ELC']
-FD_LABELS = {'PL':'Premier League','PD':'LaLiga','BL1':'Bundesliga','SA':'Serie A','FL1':'Ligue 1','DED':'Eredivisie','PPL':'Primeira Liga','BSA':'Brasileirão','ELC':'Championship'}
+FD_CODES = ['PL','PD','BL1','SA','FL1','DED','PPL','BSA','ELC','CL']
+FD_LABELS = {'PL':'Premier League','PD':'LaLiga','BL1':'Bundesliga','SA':'Serie A','FL1':'Ligue 1','DED':'Eredivisie','PPL':'Primeira Liga','BSA':'Brasileirão','ELC':'Championship','CL':'Champions League'}
 
 
 def football_data(client: HttpClient, token, codes=None):
@@ -128,13 +128,36 @@ def football_data(client: HttpClient, token, codes=None):
         if client.calls and client.calls % 8 == 0: time.sleep(5)
     return results, errors
 
-OL_LEAGUES = {'bl1': ('Bundesliga', 'Alemania'), 'bl2': ('2. Bundesliga', 'Alemania')}
+OL_LEAGUES = {
+    'bl1': ('Bundesliga', 'Alemania'),
+    'bl2': ('2. Bundesliga', 'Alemania'),
+    'uel': ('UEFA Europa League', 'Europa'),
+    'uecl': ('UEFA Conference League', 'Europa'),
+}
+
+
+def openliga_shortcut(slug, year):
+    """Identificador de competición en OpenLigaDB para la temporada indicada.
+
+    La temporada 2026/27 usa uel2026 y uecl2026. En 2025/26
+    OpenLigaDB sólo registra Europa League (fase eliminatoria) como uel;
+    NO suponer que existe una Conference 2025/26 comparable.
+    """
+    if slug == 'uel':
+        return 'uel' if year == 2025 else f'uel{year}'
+    if slug == 'uecl':
+        return f'uecl{year}' if year >= 2026 else None
+    return slug
+
 
 def openligadb(client: HttpClient, year, slugs=None):
     results, errors = {}, []
     for slug in (slugs or list(OL_LEAGUES)):
         if slug not in OL_LEAGUES: continue
-        url = f'https://api.openligadb.de/getmatchdata/{slug}/{year}'
+        short = openliga_shortcut(slug, year)
+        if not short:
+            continue  # No atribuir datos inexistentes a una temporada previa.
+        url = f'https://api.openligadb.de/getmatchdata/{short}/{year}'
         try:
             rows = client.get(url)
             if not isinstance(rows, list): raise ProviderError('No llegó una lista')

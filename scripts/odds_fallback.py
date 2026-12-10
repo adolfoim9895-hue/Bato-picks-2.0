@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from odds import division, team_key, decimal
+from odds import division, team_key, decimal, norm
 
 SPORTS = {
     'E0': 'soccer_epl',
@@ -28,6 +28,15 @@ SPORTS = {
     'N1': 'soccer_netherlands_eredivisie',
     'P1': 'soccer_portugal_primeira_liga',
 }
+UEFA_SPORTS = {
+    'champions league': 'soccer_uefa_champs_league',
+    'uefa champions league': 'soccer_uefa_champs_league',
+    'europa league': 'soccer_uefa_europa_league',
+    'uefa europa league': 'soccer_uefa_europa_league',
+    'conference league': 'soccer_uefa_europa_conference_league',
+    'uefa conference league': 'soccer_uefa_europa_conference_league',
+}
+
 URL_BASE = 'https://api.the-odds-api.com/v4/sports/'
 # La API cobra por liga/mercado/región. Con 2 actualizaciones/día, 4 ligas
 # por ejecución son ~240 créditos en 30 días si los cobra todos.
@@ -51,12 +60,12 @@ def utc_time(s):
 
 
 def sport_for(p):
-    return SPORTS.get(division(p))
+    return UEFA_SPORTS.get(norm(p.get('liga'))) or SPORTS.get(division(p))
 
 
 def fetch(sport, key, *, opener=None, now=None, cache_dir=None):
     """Pide UNA liga, UN mercado, UNA región; caché de 6 h sin secretos."""
-    if not sport in SPORTS.values() or not key:
+    if sport not in set(SPORTS.values()) | set(UEFA_SPORTS.values()) or not key:
         return [], 'Liga no admitida o clave ausente'
     now = now or datetime.now(timezone.utc)
     path = Path(cache_dir or CACHE_DIR) / (sport + '.json')

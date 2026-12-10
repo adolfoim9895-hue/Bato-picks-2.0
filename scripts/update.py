@@ -39,7 +39,7 @@ def update(now=None, client=None):
     codes = [x.strip() for x in os.getenv('FD_COMPETITIONS',','.join(FD_CODES)).split(',') if x.strip()]
     fd, errors = football_data(http, os.getenv('FOOTBALL_DATA_TOKEN','').strip(), codes)
     data['errores_proveedores'].extend(errors)
-    ol, errors = openligadb(http, year, ['bl1','bl2'])
+    ol, errors = openligadb(http, year, ['bl1','bl2','uel','uecl'])
     data['errores_proveedores'].extend(errors)
     # Priorizar OpenLigaDB para Bundesliga si hay temporada completa: permite
     # comprobar temporadas anteriores; football-data.org queda como respaldo.
@@ -87,6 +87,8 @@ def update(now=None, client=None):
             pred, why=analyze_fixture(fixture,matches,h2h=matches+h2h_archive.get(group,[]))
             if pred:
                 pred=label_prediction(pred, report)
+                if group in {'ol:uel','ol:uecl','fd:CL'}:
+                    pred['advertencias'].append('COPA EUROPEA: el pronóstico es de victoria en el partido, NO de clasificación. Si hay prórroga o penales, hay que verificar el resultado al minuto 90 para evaluar 1X2.')
                 pred['investigacion']={'estado':'no_consultada','texto':'Sin investigación de noticias. No se presumen alineaciones ni bajas.', 'fuentes':[], 'riesgos':[]}
                 candidates.append(pred)
             else:
