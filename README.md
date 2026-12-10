@@ -154,3 +154,15 @@ Código del proyecto bajo su `LICENSE`. Los derechos de resultados y escudos per
 ## Semana móvil (2.4.2)
 
 Se muestra hoy más los siguientes seis días (America/Tijuana); cada día avanza una fecha tras la próxima ejecución programada. No se aplica el mínimo del 60%: solo local más probable que empate y visita. El historial y el Excel acumulados se conservan. El navegador también limita a siete días aunque conserve datos antiguos en caché.
+
+
+## Bato Picks 2.4.7: competiciones UEFA sin nuevas suscripciones
+
+- **Champions League**: se consulta por Football-Data.org, código `CL`, cubierto por el plan gratuito existente (requiere `FOOTBALL_DATA_TOKEN` ya configurado).
+- **Europa League** y **Conference League**: se consultan por OpenLigaDB sin clave nueva. Para la temporada 2026/27 los identificadores públicos son `uel2026` y `uecl2026`; el programa adapta la temporada automáticamente. OpenLigaDB es una fuente comunitaria, su cobertura puede ser incompleta.
+- El calendario **sigue limitado a hoy + seis días**, y sólo muestra los partidos cuyo favorito sea local según el modelo, sin umbral porcentual fijo. Cuando falte historial suficiente, queda en «Partidos sin pronóstico».
+- Las cuotas UEFA se intentan completar por `The Odds API` **sólo si ya tienes `ODDS_API_KEY`**. Sigue vigente el presupuesto de hasta cuatro competiciones por ejecución y la ventana de 72 horas. No se garantiza precio para cada partido, ni se modifican las probabilidades con las cuotas.
+- Los pronósticos de competiciones europeas indican que **ganar en 90 minutos no es lo mismo que clasificarse**; especialmente importante en eliminatorias con prórroga o penales. El historial debe distinguir los resultados a los 90 minutos de los marcadores tras prórroga si el proveedor los separa.
+- Archivo `data/historial.json` **NO se incluye en el ZIP de actualización**. No lo borres ni lo reemplaces.
+
+Se requiere atribución a OpenLigaDB y respeto a su licencia de datos ODbL 1.0. Para uso comercial, revisar las obligaciones de redistribución de bases derivadas y las licencias de los otros proveedores.
