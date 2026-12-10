@@ -26,7 +26,7 @@
       "rojas": null,
       "fuente": "football-data.org",
       "actualizacion_resultado": "2026-12-09T22:24:54.072137+00:00",
-      "detalle_consultas": 1
+      "detalle_consultas": 2
     },
     {
       "id": "fd:561997",
@@ -846,7 +846,18 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "visita": 6.36,
+        "local": 1.44,
+        "empate": 5.4,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-10T00:25:36+00:00",
+        "capturada": "2026-12-10T00:25:43.347062+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      }
     },
     {
       "id": "fd:558492",
@@ -31001,5 +31012,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-09T22:24:54.072137+00:00"
+  "actualizado": "2026-12-10T00:25:43.347062+00:00"
 }
