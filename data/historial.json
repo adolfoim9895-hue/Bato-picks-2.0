@@ -81,14 +81,41 @@
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-10T00:27:20.717674+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
-      "goles": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-3",
+      "resultado_final": "1-4",
+      "goles": [
+        {
+          "minuto": "22'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "29'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "43'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "55'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "92'",
+          "equipo": null,
+          "tipo": null
+        }
+      ],
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-10T22:27:14.463280+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "ol:87854",
@@ -107,14 +134,20 @@
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-10T00:27:20.717674+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
-      "goles": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-0",
+      "resultado_final": "1-0",
+      "goles": [
+        {
+          "minuto": "82'",
+          "equipo": null,
+          "tipo": null
+        }
+      ],
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-10T22:27:14.463280+00:00"
     },
     {
       "id": "ol:87858",
@@ -159,14 +192,25 @@
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-10T00:27:20.717674+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
-      "goles": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "1-1",
+      "resultado_final": "1-1",
+      "goles": [
+        {
+          "minuto": "5'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "10'",
+          "equipo": null,
+          "tipo": null
+        }
+      ],
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-10T22:27:14.463280+00:00"
     },
     {
       "id": "ol:88353",
@@ -185,14 +229,20 @@
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-10T00:27:20.717674+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
-      "goles": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-0",
+      "resultado_final": "0-1",
+      "goles": [
+        {
+          "minuto": "60'",
+          "equipo": null,
+          "tipo": null
+        }
+      ],
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-10T22:27:14.463280+00:00"
     },
     {
       "id": "ol:88354",
@@ -221,14 +271,35 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
-      "goles": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-1",
+      "resultado_final": "4-1",
+      "goles": [
+        {
+          "minuto": "54'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "60'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "63'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "71'",
+          "equipo": null,
+          "tipo": null
+        }
+      ],
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-10T22:27:14.463280+00:00"
     },
     {
       "id": "ol:88359",
@@ -247,14 +318,20 @@
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-10T00:27:20.717674+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
-      "goles": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-0",
+      "resultado_final": "1-0",
+      "goles": [
+        {
+          "minuto": "73'",
+          "equipo": null,
+          "tipo": null
+        }
+      ],
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-10T22:27:14.463280+00:00"
     },
     {
       "id": "ol:88360",
@@ -283,14 +360,25 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
-      "goles": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "2-0",
+      "goles": [
+        {
+          "minuto": "34'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "90'",
+          "equipo": null,
+          "tipo": "penal"
+        }
+      ],
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-10T22:27:14.463280+00:00"
     },
     {
       "id": "ol:87756",
@@ -439,14 +527,36 @@
       "marcador_estimado": "2-1",
       "primera_publicacion": "2026-12-10T00:27:20.717674+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
-      "goles": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "1-0",
+      "resultado_final": "2-2",
+      "goles": [
+        {
+          "minuto": "6'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "54'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "73'",
+          "equipo": null,
+          "tipo": null
+        },
+        {
+          "minuto": "75'",
+          "equipo": null,
+          "tipo": null
+        }
+      ],
       "rojas": null,
       "fuente": "OpenLigaDB",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-10T22:27:14.463280+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "ol:88363",
@@ -1436,7 +1546,17 @@
       "confianza": "media",
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 2.65,
+        "visita": 2.71,
+        "empate": 3.52,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-10T22:27:30+00:00",
+        "capturada": "2026-12-10T22:27:14.463280+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -1559,7 +1679,17 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 5.94,
+        "local": 1.61,
+        "empate": 4.06,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-10T22:27:30+00:00",
+        "capturada": "2026-12-10T22:27:14.463280+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -1756,7 +1886,18 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "local": 1.24,
+        "visita": 10.98,
+        "empate": 7.11,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-10T22:27:30+00:00",
+        "capturada": "2026-12-10T22:27:14.463280+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      }
     },
     {
       "id": "fd:560685",
@@ -2011,7 +2152,18 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "cuotas": {
+        "visita": 16.21,
+        "local": 1.14,
+        "empate": 9.77,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-10T22:27:41+00:00",
+        "capturada": "2026-12-10T22:27:14.463280+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      }
     },
     {
       "id": "fd:567382",
@@ -31573,5 +31725,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-10T15:00:29.227255+00:00"
+  "actualizado": "2026-12-10T22:27:14.463280+00:00"
 }
