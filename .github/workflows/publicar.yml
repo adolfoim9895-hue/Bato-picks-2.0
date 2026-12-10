@@ -1,4 +1,4 @@
-name: Actualizar Bato Picks 2.4.6 y publicar
+name: Actualizar Bato Picks 2.4.7 y publicar
 
 on:
   workflow_dispatch:
@@ -55,8 +55,8 @@ jobs:
           APP_TIMEZONE: ${{ vars.APP_TIMEZONE || 'America/Tijuana' }}
           MAX_WEB_SEARCHES: ${{ vars.MAX_WEB_SEARCHES || '0' }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6.2-sol' }}
-          FD_COMPETITIONS: ${{ vars.FD_COMPETITIONS || 'PL,PD,BL1,SA,FL1,DED,PPL,BSA,ELC' }}
-          RADAR_USER_AGENT: RadarLocalBatoPicks/2.4.5 (+https://github.com)
+          FD_COMPETITIONS: ${{ vars.FD_COMPETITIONS || 'PL,PD,BL1,SA,FL1,DED,PPL,BSA,ELC,CL' }}
+          RADAR_USER_AGENT: RadarLocalBatoPicks/2.4.7 (+https://github.com)
         run: python scripts/update.py
       - name: Crear Excel del historial
         run: python scripts/export_history.py
