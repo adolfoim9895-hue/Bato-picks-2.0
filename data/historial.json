@@ -2806,14 +2806,14 @@
         "url": "https://www.football-data.co.uk/fixtures.csv",
         "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "3-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-14T22:22:43.346710+00:00"
     },
     {
       "id": "fd:558496",
@@ -2831,14 +2831,14 @@
       "confianza": "media",
       "marcador_estimado": "3-0",
       "primera_publicacion": "2026-12-09T03:22:40.021519+00:00",
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "1-0",
+      "resultado_final": "1-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-14T22:22:43.346710+00:00"
     },
     {
       "id": "fd:560684",
@@ -2893,14 +2893,14 @@
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "1-0",
+      "resultado_final": "1-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-14T22:22:43.346710+00:00"
     },
     {
       "id": "fd:567381",
@@ -2918,14 +2918,15 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T03:22:40.021519+00:00",
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "3-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-14T22:22:43.346710+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "ol:88369",
@@ -2943,7 +2944,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-11T14:56:23.101828+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.42,
+        "visita": 6.66,
+        "empate": 4.87,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-14T22:23:12+00:00",
+        "capturada": "2026-12-14T22:22:43.346710+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -2969,7 +2980,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-11T14:56:23.101828+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.03,
+        "visita": 46.0,
+        "empate": 19.0,
+        "casa": "William Hill",
+        "actualizada_casa": "2026-12-14T22:22:19+00:00",
+        "capturada": "2026-12-14T22:22:43.346710+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -3021,7 +3042,17 @@
       "confianza": "media",
       "marcador_estimado": "3-0",
       "primera_publicacion": "2026-12-11T14:56:23.101828+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.13,
+        "visita": 15.93,
+        "empate": 9.16,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-14T22:23:12+00:00",
+        "capturada": "2026-12-14T22:22:43.346710+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -4529,6 +4560,32 @@
       "confianza": "media",
       "marcador_estimado": "3-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
+      "cuotas": null,
+      "estado": "PENDIENTE",
+      "acierto": null,
+      "medio_tiempo": null,
+      "resultado_final": null,
+      "goles": null,
+      "rojas": null,
+      "fuente": "football-data.org",
+      "actualizacion_resultado": null
+    },
+    {
+      "id": "fd:558483",
+      "fecha": "2026-12-20T19:45:00+00:00",
+      "liga": "Serie A",
+      "pais": "",
+      "local": "Atalanta BC",
+      "visita": "SSC Napoli",
+      "probabilidades": {
+        "local": 41,
+        "empate": 23,
+        "visita": 36
+      },
+      "prob_modelo": 0.4081,
+      "confianza": "media",
+      "marcador_estimado": "1-1",
+      "primera_publicacion": "2026-12-14T22:22:43.346710+00:00",
       "cuotas": null,
       "estado": "PENDIENTE",
       "acierto": null,
@@ -32672,5 +32729,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-14T15:07:00.703164+00:00"
+  "actualizado": "2026-12-14T22:22:43.346710+00:00"
 }
