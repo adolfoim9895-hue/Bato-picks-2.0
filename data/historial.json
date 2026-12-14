@@ -2379,14 +2379,14 @@
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "2-2",
+      "resultado_final": "2-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-14T15:07:00.703164+00:00"
     },
     {
       "id": "fd:558495",
@@ -2563,14 +2563,14 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T03:22:40.021519+00:00",
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "2-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-14T15:07:00.703164+00:00"
     },
     {
       "id": "fd:567378",
@@ -2734,14 +2734,14 @@
       "confianza": "media",
       "marcador_estimado": "4-0",
       "primera_publicacion": "2026-12-09T03:22:40.021519+00:00",
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "5-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null,
+      "actualizacion_resultado": "2026-12-14T15:07:00.703164+00:00",
       "cuotas": {
         "visita": 16.21,
         "local": 1.14,
@@ -2770,15 +2770,15 @@
       "confianza": "media",
       "marcador_estimado": "3-0",
       "primera_publicacion": "2026-12-09T03:22:40.021519+00:00",
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-1",
+      "resultado_final": "3-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null,
-      "detalle_consultas": 1
+      "actualizacion_resultado": "2026-12-14T15:07:00.703164+00:00",
+      "detalle_consultas": 2
     },
     {
       "id": "fd:558497",
@@ -32672,5 +32672,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-13T22:22:33.210971+00:00"
+  "actualizado": "2026-12-14T15:07:00.703164+00:00"
 }
