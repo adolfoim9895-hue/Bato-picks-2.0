@@ -2900,7 +2900,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": "2026-12-14T22:22:43.346710+00:00"
+      "actualizacion_resultado": "2026-12-14T22:22:43.346710+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "fd:567381",
@@ -3286,7 +3287,17 @@
       "confianza": "media",
       "marcador_estimado": "2-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.79,
+        "visita": 4.12,
+        "empate": 4.05,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-15T22:29:13+00:00",
+        "capturada": "2026-12-15T22:29:11.628143+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -3312,7 +3323,17 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 3.47,
+        "visita": 1.99,
+        "empate": 3.89,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-15T22:29:13+00:00",
+        "capturada": "2026-12-15T22:29:11.628143+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -3364,7 +3385,17 @@
       "confianza": "alta",
       "marcador_estimado": "3-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.33,
+        "visita": 8.05,
+        "empate": 6.29,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-15T22:29:20+00:00",
+        "capturada": "2026-12-15T22:29:11.628143+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -32755,5 +32786,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-15T14:59:15.588177+00:00"
+  "actualizado": "2026-12-15T22:29:11.628143+00:00"
 }
