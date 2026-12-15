@@ -2778,7 +2778,7 @@
       "rojas": null,
       "fuente": "football-data.org",
       "actualizacion_resultado": "2026-12-14T15:07:00.703164+00:00",
-      "detalle_consultas": 2
+      "detalle_consultas": 3
     },
     {
       "id": "fd:558497",
@@ -2926,7 +2926,7 @@
       "rojas": null,
       "fuente": "football-data.org",
       "actualizacion_resultado": "2026-12-14T22:22:43.346710+00:00",
-      "detalle_consultas": 1
+      "detalle_consultas": 2
     },
     {
       "id": "ol:88369",
@@ -4638,6 +4638,32 @@
       "confianza": "media",
       "marcador_estimado": "2-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
+      "cuotas": null,
+      "estado": "PENDIENTE",
+      "acierto": null,
+      "medio_tiempo": null,
+      "resultado_final": null,
+      "goles": null,
+      "rojas": null,
+      "fuente": "football-data.org",
+      "actualizacion_resultado": null
+    },
+    {
+      "id": "fd:564788",
+      "fecha": "2026-12-21T20:00:00+00:00",
+      "liga": "Primera Division",
+      "pais": "",
+      "local": "Athletic Club",
+      "visita": "Real Betis Balompié",
+      "probabilidades": {
+        "local": 42,
+        "empate": 25,
+        "visita": 33
+      },
+      "prob_modelo": 0.416,
+      "confianza": "media",
+      "marcador_estimado": "1-1",
+      "primera_publicacion": "2026-12-15T14:59:15.588177+00:00",
       "cuotas": null,
       "estado": "PENDIENTE",
       "acierto": null,
@@ -32729,5 +32755,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-14T22:22:43.346710+00:00"
+  "actualizado": "2026-12-15T14:59:15.588177+00:00"
 }
