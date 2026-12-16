@@ -2867,14 +2867,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "2-0",
+      "resultado_final": "2-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-16T14:05:41.870149+00:00"
     },
     {
       "id": "fd:564778",
@@ -2927,7 +2927,7 @@
       "rojas": null,
       "fuente": "football-data.org",
       "actualizacion_resultado": "2026-12-14T22:22:43.346710+00:00",
-      "detalle_consultas": 2
+      "detalle_consultas": 3
     },
     {
       "id": "ol:88369",
@@ -3421,7 +3421,17 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 4.18,
+        "local": 1.91,
+        "empate": 3.49,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-16T14:05:55+00:00",
+        "capturada": "2026-12-16T14:05:41.870149+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -3447,7 +3457,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 3.86,
+        "local": 1.88,
+        "empate": 3.86,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-16T14:05:50+00:00",
+        "capturada": "2026-12-16T14:05:41.870149+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -3499,7 +3519,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 4.36,
+        "local": 1.8,
+        "empate": 3.77,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-16T14:05:55+00:00",
+        "capturada": "2026-12-16T14:05:41.870149+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -3525,7 +3555,17 @@
       "confianza": "media",
       "marcador_estimado": "2-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 2.77,
+        "visita": 2.46,
+        "empate": 3.57,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-16T14:05:55+00:00",
+        "capturada": "2026-12-16T14:05:41.870149+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -3551,7 +3591,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 5.56,
+        "local": 1.55,
+        "empate": 4.39,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-16T14:05:55+00:00",
+        "capturada": "2026-12-16T14:05:41.870149+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -32786,5 +32836,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-15T22:29:11.628143+00:00"
+  "actualizado": "2026-12-16T14:05:41.870149+00:00"
 }
