@@ -3711,14 +3711,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "2-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null,
+      "actualizacion_resultado": "2026-12-19T13:48:07.122673+00:00",
       "detalle_consultas": 1
     },
     {
@@ -3935,7 +3935,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "detalle_consultas": 1
     },
     {
       "id": "fd:558480",
@@ -33407,5 +33408,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-18T21:45:11.156000+00:00"
+  "actualizado": "2026-12-19T13:48:07.122673+00:00"
 }
