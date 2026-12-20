@@ -4698,14 +4698,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-2",
+      "resultado_final": "0-3",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-20T13:59:39.321417+00:00"
     },
     {
       "id": "fd:564793",
@@ -4724,14 +4724,14 @@
       "marcador_estimado": "4-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "2-0",
+      "resultado_final": "3-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-20T13:59:39.321417+00:00"
     },
     {
       "id": "fd:567391",
@@ -4750,14 +4750,14 @@
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "1-1",
+      "resultado_final": "1-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null,
+      "actualizacion_resultado": "2026-12-20T13:59:39.321417+00:00",
       "detalle_consultas": 1
     },
     {
@@ -4777,14 +4777,14 @@
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "3-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-20T13:59:39.321417+00:00"
     },
     {
       "id": "ol:83755",
@@ -4916,7 +4916,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "detalle_consultas": 1
     },
     {
       "id": "fd:558487",
@@ -5756,6 +5757,32 @@
       "confianza": "media",
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
+      "cuotas": null,
+      "estado": "PENDIENTE",
+      "acierto": null,
+      "medio_tiempo": null,
+      "resultado_final": null,
+      "goles": null,
+      "rojas": null,
+      "fuente": "football-data.org",
+      "actualizacion_resultado": null
+    },
+    {
+      "id": "fd:560710",
+      "fecha": "2026-12-26T17:30:00+00:00",
+      "liga": "Premier League",
+      "pais": "",
+      "local": "Hull City AFC",
+      "visita": "Liverpool FC",
+      "probabilidades": {
+        "local": 36,
+        "empate": 29,
+        "visita": 35
+      },
+      "prob_modelo": 0.3653,
+      "confianza": "media",
+      "marcador_estimado": "1-1",
+      "primera_publicacion": "2026-12-20T13:59:39.321417+00:00",
       "cuotas": null,
       "estado": "PENDIENTE",
       "acierto": null,
@@ -33535,5 +33562,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-19T21:41:13.916514+00:00"
+  "actualizado": "2026-12-20T13:59:39.321417+00:00"
 }
