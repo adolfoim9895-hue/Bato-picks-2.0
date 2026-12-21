@@ -5510,7 +5510,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "detalle_consultas": 1
     },
     {
       "id": "fd:564788",
@@ -33680,5 +33681,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-21T14:14:03.896123+00:00"
+  "actualizado": "2026-12-21T21:51:08.583559+00:00"
 }
