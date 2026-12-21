@@ -5066,14 +5066,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "4-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-21T14:14:03.896123+00:00"
     },
     {
       "id": "fd:560694",
@@ -5101,14 +5101,14 @@
         "url": "https://www.football-data.co.uk/fixtures.csv",
         "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "2-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-21T14:14:03.896123+00:00"
     },
     {
       "id": "fd:560697",
@@ -5136,14 +5136,14 @@
         "url": "https://www.football-data.co.uk/fixtures.csv",
         "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-2",
+      "resultado_final": "2-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-21T14:14:03.896123+00:00"
     },
     {
       "id": "ol:83276",
@@ -5223,14 +5223,14 @@
         "url": "https://www.football-data.co.uk/fixtures.csv",
         "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "2-1",
+      "resultado_final": "3-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-21T14:14:03.896123+00:00"
     },
     {
       "id": "fd:558485",
@@ -5414,14 +5414,14 @@
       "marcador_estimado": "3-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-0",
+      "resultado_final": "1-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-21T14:14:03.896123+00:00"
     },
     {
       "id": "fd:558483",
@@ -5456,7 +5456,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": "2026-12-20T21:55:00.437701+00:00"
+      "actualizacion_resultado": "2026-12-20T21:55:00.437701+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "fd:567389",
@@ -5475,15 +5476,15 @@
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-0",
+      "resultado_final": "1-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null,
-      "detalle_consultas": 1
+      "actualizacion_resultado": "2026-12-21T14:14:03.896123+00:00",
+      "detalle_consultas": 2
     },
     {
       "id": "fd:560701",
@@ -33679,5 +33680,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-20T21:55:00.437701+00:00"
+  "actualizado": "2026-12-21T14:14:03.896123+00:00"
 }
