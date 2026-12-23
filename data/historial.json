@@ -5565,15 +5565,15 @@
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "3-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null,
-      "detalle_consultas": 1
+      "actualizacion_resultado": "2026-12-23T01:24:23.628256+00:00",
+      "detalle_consultas": 2
     },
     {
       "id": "fd:567385",
@@ -5592,14 +5592,15 @@
       "marcador_estimado": "4-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-1",
+      "resultado_final": "3-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-23T01:24:23.628256+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "fd:560702",
@@ -33682,5 +33683,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-22T19:55:27.175593+00:00"
+  "actualizado": "2026-12-23T01:24:23.628256+00:00"
 }
