@@ -5547,7 +5547,7 @@
       "rojas": null,
       "fuente": "football-data.org",
       "actualizacion_resultado": "2026-12-22T19:55:27.175593+00:00",
-      "detalle_consultas": 1
+      "detalle_consultas": 2
     },
     {
       "id": "fd:567384",
@@ -33803,5 +33803,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-25T01:20:05.919939+00:00"
+  "actualizado": "2026-12-25T19:19:41.738733+00:00"
 }
