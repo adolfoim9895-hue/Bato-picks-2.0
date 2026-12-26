@@ -5630,14 +5630,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "2-0",
+      "resultado_final": "2-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:562025",
@@ -5666,14 +5666,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-0",
+      "resultado_final": "2-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:560705",
@@ -5702,14 +5702,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-1",
+      "resultado_final": "0-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:560709",
@@ -5738,14 +5738,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "1-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:562027",
@@ -5774,14 +5774,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "3-1",
+      "resultado_final": "4-4",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:562030",
@@ -5810,14 +5810,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "1-0",
+      "resultado_final": "2-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:562031",
@@ -5846,14 +5846,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-0",
+      "resultado_final": "1-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:562032",
@@ -5882,14 +5882,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-2",
+      "resultado_final": "1-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:562033",
@@ -5918,14 +5918,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-1",
+      "resultado_final": "0-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:562035",
@@ -5944,14 +5944,14 @@
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "0-0",
+      "resultado_final": "1-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:562036",
@@ -5980,14 +5980,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-1",
+      "resultado_final": "2-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
     },
     {
       "id": "fd:560710",
@@ -6023,7 +6023,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "detalle_consultas": 1
     },
     {
       "id": "fd:560706",
@@ -6154,7 +6155,17 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 4.65,
+        "local": 1.78,
+        "empate": 3.66,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-26T18:05:11+00:00",
+        "capturada": "2026-12-26T18:05:01.892890+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6310,6 +6321,32 @@
       "confianza": "media",
       "marcador_estimado": "2-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
+      "cuotas": null,
+      "estado": "PENDIENTE",
+      "acierto": null,
+      "medio_tiempo": null,
+      "resultado_final": null,
+      "goles": null,
+      "rojas": null,
+      "fuente": "football-data.org",
+      "actualizacion_resultado": null
+    },
+    {
+      "id": "fd:562048",
+      "fecha": "2026-12-29T19:45:00+00:00",
+      "liga": "Championship",
+      "pais": "",
+      "local": "Millwall FC",
+      "visita": "Portsmouth FC",
+      "probabilidades": {
+        "local": 34,
+        "empate": 33,
+        "visita": 33
+      },
+      "prob_modelo": 0.3421,
+      "confianza": "media",
+      "marcador_estimado": "0-0",
+      "primera_publicacion": "2026-12-26T18:05:01.892890+00:00",
       "cuotas": null,
       "estado": "PENDIENTE",
       "acierto": null,
@@ -33803,5 +33840,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-26T01:11:15.082018+00:00"
+  "actualizado": "2026-12-26T18:05:01.892890+00:00"
 }
