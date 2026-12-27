@@ -5781,7 +5781,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00"
+      "actualizacion_resultado": "2026-12-26T18:05:01.892890+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "fd:562030",
@@ -6191,7 +6192,17 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 4.52,
+        "visita": 1.83,
+        "empate": 3.55,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:48:58+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6217,7 +6228,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 8.64,
+        "local": 1.35,
+        "empate": 5.06,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:49:03+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6243,7 +6264,17 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 3.07,
+        "local": 2.26,
+        "empate": 3.59,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:49:03+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6269,7 +6300,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 5.85,
+        "local": 1.51,
+        "empate": 4.57,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:49:03+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6295,7 +6336,17 @@
       "confianza": "media",
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 2.28,
+        "visita": 3.15,
+        "empate": 3.42,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:49:03+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6321,7 +6372,17 @@
       "confianza": "media",
       "marcador_estimado": "2-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 6.89,
+        "local": 1.37,
+        "empate": 5.61,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:49:03+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6347,7 +6408,17 @@
       "confianza": "media",
       "marcador_estimado": "0-0",
       "primera_publicacion": "2026-12-26T18:05:01.892890+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 2.07,
+        "visita": 3.69,
+        "empate": 3.4,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:49:03+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6373,7 +6444,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.86,
+        "visita": 3.71,
+        "empate": 4.11,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:49:03+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -6399,7 +6480,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 2.61,
+        "visita": 2.47,
+        "empate": 3.86,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-27T00:49:03+00:00",
+        "capturada": "2026-12-27T00:48:28.800169+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -33840,5 +33931,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-26T18:05:01.892890+00:00"
+  "actualizado": "2026-12-27T00:48:28.800169+00:00"
 }
