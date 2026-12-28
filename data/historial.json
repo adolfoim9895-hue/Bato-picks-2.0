@@ -6106,14 +6106,15 @@
         "url": "https://www.football-data.co.uk/fixtures.csv",
         "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "1-1",
+      "resultado_final": "1-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-28T23:23:30.103050+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "fd:567394",
@@ -6132,14 +6133,15 @@
       "marcador_estimado": "3-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "2-1",
+      "resultado_final": "3-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-28T23:23:30.103050+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "fd:562044",
@@ -33994,5 +33996,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-28T01:05:19.441879+00:00"
+  "actualizado": "2026-12-28T23:23:30.103050+00:00"
 }
