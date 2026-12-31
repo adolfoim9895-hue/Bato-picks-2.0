@@ -6558,15 +6558,15 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "2-0",
+      "resultado_final": "2-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null,
-      "detalle_consultas": 1
+      "actualizacion_resultado": "2026-12-31T01:43:32.989139+00:00",
+      "detalle_consultas": 2
     },
     {
       "id": "fd:560717",
@@ -6585,14 +6585,14 @@
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
       "cuotas": null,
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "2-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2026-12-31T01:43:32.989139+00:00"
     },
     {
       "id": "fd:562049",
@@ -7192,7 +7192,17 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "visita": 6.42,
+        "local": 1.5,
+        "empate": 4.7,
+        "casa": "Pinnacle",
+        "actualizada_casa": "2026-12-31T01:44:08+00:00",
+        "capturada": "2026-12-31T01:43:32.989139+00:00",
+        "fuente": "The Odds API",
+        "url": "https://the-odds-api.com/",
+        "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -34165,5 +34175,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-30T20:14:56.397794+00:00"
+  "actualizado": "2026-12-31T01:43:32.989139+00:00"
 }
