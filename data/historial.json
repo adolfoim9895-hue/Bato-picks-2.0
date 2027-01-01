@@ -6592,7 +6592,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": "2026-12-31T01:43:32.989139+00:00"
+      "actualizacion_resultado": "2026-12-31T01:43:32.989139+00:00",
+      "detalle_consultas": 1
     },
     {
       "id": "fd:562049",
@@ -7528,7 +7529,16 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.65,
+        "empate": 4.2,
+        "visita": 5.0,
+        "casa": "Bet365",
+        "capturada": "2027-01-01T01:54:44.652614+00:00",
+        "fuente": "Football-Data.co.uk",
+        "url": "https://www.football-data.co.uk/fixtures.csv",
+        "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -7606,7 +7616,16 @@
       "confianza": "media",
       "marcador_estimado": "1-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.49,
+        "empate": 4.0,
+        "visita": 6.0,
+        "casa": "Bet365",
+        "capturada": "2027-01-01T01:54:44.652614+00:00",
+        "fuente": "Football-Data.co.uk",
+        "url": "https://www.football-data.co.uk/fixtures.csv",
+        "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -7632,7 +7651,16 @@
       "confianza": "media",
       "marcador_estimado": "2-0",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
-      "cuotas": null,
+      "cuotas": {
+        "local": 1.7,
+        "empate": 3.9,
+        "visita": 4.75,
+        "casa": "Bet365",
+        "capturada": "2027-01-01T01:54:44.652614+00:00",
+        "fuente": "Football-Data.co.uk",
+        "url": "https://www.football-data.co.uk/fixtures.csv",
+        "tipo": "Cuotas prepartido publicadas; no necesariamente de cierre"
+      },
       "estado": "PENDIENTE",
       "acierto": null,
       "medio_tiempo": null,
@@ -34215,5 +34243,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2026-12-31T20:32:25.131862+00:00"
+  "actualizado": "2027-01-01T01:54:44.652614+00:00"
 }
