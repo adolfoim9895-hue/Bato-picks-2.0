@@ -6593,7 +6593,7 @@
       "rojas": null,
       "fuente": "football-data.org",
       "actualizacion_resultado": "2026-12-31T01:43:32.989139+00:00",
-      "detalle_consultas": 1
+      "detalle_consultas": 2
     },
     {
       "id": "fd:562049",
@@ -7972,6 +7972,32 @@
       "confianza": "media",
       "marcador_estimado": "1-1",
       "primera_publicacion": "2026-12-09T06:58:41.747480+00:00",
+      "cuotas": null,
+      "estado": "PENDIENTE",
+      "acierto": null,
+      "medio_tiempo": null,
+      "resultado_final": null,
+      "goles": null,
+      "rojas": null,
+      "fuente": "football-data.org",
+      "actualizacion_resultado": null
+    },
+    {
+      "id": "fd:558460",
+      "fecha": "2027-01-07T17:30:00+00:00",
+      "liga": "Serie A",
+      "pais": "",
+      "local": "US Sassuolo Calcio",
+      "visita": "Udinese Calcio",
+      "probabilidades": {
+        "local": 43,
+        "empate": 21,
+        "visita": 36
+      },
+      "prob_modelo": 0.4249,
+      "confianza": "media",
+      "marcador_estimado": "2-1",
+      "primera_publicacion": "2027-01-01T20:51:59.709726+00:00",
       "cuotas": null,
       "estado": "PENDIENTE",
       "acierto": null,
@@ -34243,5 +34269,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2027-01-01T01:54:44.652614+00:00"
+  "actualizado": "2027-01-01T20:51:59.709726+00:00"
 }
