@@ -6911,14 +6911,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-0",
+      "resultado_final": "4-2",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2027-01-02T18:57:05.684331+00:00"
     },
     {
       "id": "fd:558474",
@@ -6947,14 +6947,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "1-1",
+      "resultado_final": "2-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2027-01-02T18:57:05.684331+00:00"
     },
     {
       "id": "fd:560723",
@@ -6983,14 +6983,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "FALLADO",
+      "acierto": false,
+      "medio_tiempo": "1-2",
+      "resultado_final": "4-4",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2027-01-02T18:57:05.684331+00:00"
     },
     {
       "id": "fd:560725",
@@ -7019,14 +7019,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-0",
+      "resultado_final": "2-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2027-01-02T18:57:05.684331+00:00"
     },
     {
       "id": "fd:560727",
@@ -7055,14 +7055,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-1",
+      "resultado_final": "2-1",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2027-01-02T18:57:05.684331+00:00"
     },
     {
       "id": "fd:560729",
@@ -7091,14 +7091,14 @@
         "url": "https://the-odds-api.com/",
         "tipo": "Cuotas consultadas antes del inicio; no necesariamente de cierre"
       },
-      "estado": "PENDIENTE",
-      "acierto": null,
-      "medio_tiempo": null,
-      "resultado_final": null,
+      "estado": "ACERTADO",
+      "acierto": true,
+      "medio_tiempo": "0-0",
+      "resultado_final": "1-0",
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": "2027-01-02T18:57:05.684331+00:00"
     },
     {
       "id": "fd:558471",
@@ -7150,7 +7150,8 @@
       "goles": null,
       "rojas": null,
       "fuente": "football-data.org",
-      "actualizacion_resultado": null
+      "actualizacion_resultado": null,
+      "detalle_consultas": 1
     },
     {
       "id": "fd:564799",
@@ -34270,5 +34271,5 @@
       "actualizacion_resultado": null
     }
   ],
-  "actualizado": "2027-01-02T01:58:54.274336+00:00"
+  "actualizado": "2027-01-02T18:57:05.684331+00:00"
 }
